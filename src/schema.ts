@@ -7,6 +7,8 @@ const hexColorSchema = z
 
 export const sectionKeySchema = z.enum([
   "header",
+  "introduce",
+  "timeline",
   "activity",
   "stack",
   "projects",
@@ -36,6 +38,30 @@ export const profileConfigSchema = z.object({
     location: z.string().optional(),
     status: z.string().optional(),
   }),
+  introduce: z
+    .object({
+      enabled: z.boolean().default(true),
+      title: z.string().default("Introduce"),
+      italic: z.boolean().default(true),
+      paragraphs: z.array(z.array(z.string().min(1))).default([]),
+    })
+    .default({}),
+  timeline: z
+    .object({
+      enabled: z.boolean().default(true),
+      title: z.string().default("Activity"),
+      items: z
+        .array(
+          z.object({
+            period: z.string().min(1),
+            title: z.string().min(1),
+            description: z.string().optional(),
+            current: z.boolean().default(false),
+          })
+        )
+        .default([]),
+    })
+    .default({}),
   theme: z
     .object({
       preset: themePresetSchema.default("minimal"),
@@ -105,7 +131,14 @@ export const profileConfigSchema = z.object({
       width: z.number().min(600).max(1200).default(840),
       order: z
         .array(sectionKeySchema)
-        .default(["header", "activity", "stack", "projects"]),
+        .default([
+          "header",
+          "introduce",
+          "timeline",
+          "activity",
+          "stack",
+          "projects",
+        ]),
     })
     .default({}),
 });

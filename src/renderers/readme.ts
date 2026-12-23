@@ -54,6 +54,12 @@ export function renderReadmeSnippet(
       alt: `${config.profile.displayName} Profile Header`,
       href: config.links[0]?.url,
     },
+    introduce: {
+      alt: config.introduce.title,
+    },
+    timeline: {
+      alt: config.timeline.title,
+    },
     activity: {
       alt: config.activity.title,
     },

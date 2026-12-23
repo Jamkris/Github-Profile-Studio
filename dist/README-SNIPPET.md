@@ -10,6 +10,18 @@
 </a>
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/introduce-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/introduce-light.svg" />
+  <img alt="Introduce" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/introduce-light.svg" width="100%" />
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/timeline-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/timeline-light.svg" />
+  <img alt="Activity" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/timeline-light.svg" width="100%" />
+</picture>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/activity-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/activity-light.svg" />
   <img alt="Activity & Overview" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/activity-light.svg" width="100%" />

@@ -9,6 +9,8 @@ import {
 import { resolveThemes } from "./themes/index.js";
 import { enrichConfigWithGitHub } from "./github/client.js";
 import { renderHeaderCard } from "./renderers/header.js";
+import { renderIntroduceCard } from "./renderers/introduce.js";
+import { renderTimelineCard } from "./renderers/timeline.js";
 import { renderActivityCard } from "./renderers/activity.js";
 import { renderStackCard } from "./renderers/stack.js";
 import { renderProjectsCard } from "./renderers/projects.js";
@@ -41,6 +43,22 @@ export function renderProfileBundle(
       content: renderHeaderCard(config, theme),
     });
     renderedSections.add("header");
+
+    if (config.introduce.enabled && config.introduce.paragraphs.length > 0) {
+      files.push({
+        filename: `introduce-${mode}.svg`,
+        content: renderIntroduceCard(config, theme),
+      });
+      renderedSections.add("introduce");
+    }
+
+    if (config.timeline.enabled && config.timeline.items.length > 0) {
+      files.push({
+        filename: `timeline-${mode}.svg`,
+        content: renderTimelineCard(config, theme),
+      });
+      renderedSections.add("timeline");
+    }
 
     if (config.activity.enabled) {
       files.push({

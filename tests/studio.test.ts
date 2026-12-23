@@ -37,6 +37,8 @@ describe("Profile config & theme rendering", () => {
   it("loads and validates root config.json", async () => {
     const config = await loadConfig(CONFIG_PATH);
     assert.ok(config.profile.username.length > 0);
+    assert.ok(config.introduce.paragraphs.length > 0);
+    assert.ok(config.timeline.items.length > 0);
     assert.ok(config.layout.width >= 600);
   });
 
@@ -52,13 +54,19 @@ describe("Profile config & theme rendering", () => {
       const config = await loadConfig(CONFIG_PATH);
       const bundle = renderProfileBundle(config, preset);
 
-      assert.equal(bundle.files.length, 9);
+      assert.equal(bundle.files.length, 13);
       for (const file of bundle.files) {
         if (file.filename.endsWith(".svg")) {
           assert.ok(file.content.startsWith("<svg "));
           assert.ok(file.content.trimEnd().endsWith("</svg>"));
         }
       }
+      const timelineDark = bundle.files.find(
+        (f) => f.filename === "timeline-dark.svg"
+      );
+      assert.ok(timelineDark?.content.includes("@missgoAuctionTeam"));
+      assert.ok(bundle.snippet.includes("introduce-dark.svg"));
+      assert.ok(bundle.snippet.includes("timeline-dark.svg"));
       assert.ok(bundle.snippet.includes("<picture>"));
       assert.ok(bundle.snippet.includes("prefers-color-scheme: dark"));
     });
@@ -70,13 +78,14 @@ describe("Profile config & theme rendering", () => {
       ...config,
       layout: {
         ...config.layout,
-        order: ["projects", "header"] as typeof config.layout.order,
+        order: ["timeline", "introduce", "header"] as typeof config.layout.order,
       },
     };
     const bundle = renderProfileBundle(customConfig);
-    const projectsIdx = bundle.snippet.indexOf("projects-dark.svg");
+    const timelineIdx = bundle.snippet.indexOf("timeline-dark.svg");
+    const introIdx = bundle.snippet.indexOf("introduce-dark.svg");
     const headerIdx = bundle.snippet.indexOf("header-dark.svg");
-    assert.ok(projectsIdx !== -1 && headerIdx !== -1);
-    assert.ok(projectsIdx < headerIdx);
+    assert.ok(timelineIdx !== -1 && introIdx !== -1 && headerIdx !== -1);
+    assert.ok(timelineIdx < introIdx && introIdx < headerIdx);
   });
 });

@@ -13,6 +13,45 @@
     "location": "Seoul, South Korea",
     "status": "Building Github-Profile-Studio"
   },
+  "introduce": {
+    "enabled": true,
+    "title": "Introduce",
+    "italic": true,
+    "paragraphs": [
+      [
+        "Always Accept New.",
+        "New tech, new domains, new tools. I don't stop at the unfamiliar.",
+        "I'd rather try and learn than let it pass. Embrace, build, grow."
+      ],
+      [
+        "새로운 기술, 새로운 도메인, 새로운 도구 앞에서 멈추지 않습니다.",
+        "막연한 낯설음 때문에 기회를 지나치기보다, 직접 부딪히고 배우는 쪽을 선택합니다.",
+        "수용하고, 구축하며, 그렇게 성장합니다."
+      ]
+    ]
+  },
+  "timeline": {
+    "enabled": true,
+    "title": "Activity",
+    "items": [
+      {
+        "period": "2026.09~Now",
+        "title": "Learning at University",
+        "description": "Seoul Cyber University (Department of Artificial Intelligence)",
+        "current": true
+      },
+      {
+        "period": "2025.07~2026.09",
+        "title": "Developer in @missgoAuctionTeam @triplenine-holdings",
+        "description": "Company account @leesh0709"
+      },
+      {
+        "period": "2023.03~2026.01",
+        "title": "High school graduation",
+        "description": "Busan Software Meister High School"
+      }
+    ]
+  },
   "theme": {
     "preset": "minimal",
     "accentColor": "#2F81F7",
@@ -86,6 +125,6 @@
   ],
   "layout": {
     "width": 840,
-    "order": ["header", "activity", "stack", "projects"]
+    "order": ["header", "introduce", "timeline", "activity", "stack", "projects"]
   }
 }

@@ -237,6 +237,34 @@
       </div>
 
       <div class="section">
+        <h2>Introduce</h2>
+        <label class="checkbox-row">
+          <input id="introduce-enabled" type="checkbox" />
+          <span>Show Introduce Card</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="introduce-italic" type="checkbox" />
+          <span>Italic Typography</span>
+        </label>
+        <div class="field">
+          <label for="introduce-json">Paragraphs (JSON)</label>
+          <textarea id="introduce-json" style="min-height: 110px;"></textarea>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Activity Timeline</h2>
+        <label class="checkbox-row">
+          <input id="timeline-enabled" type="checkbox" />
+          <span>Show Activity Timeline Card</span>
+        </label>
+        <div class="field">
+          <label for="timeline-json">Timeline Items (JSON)</label>
+          <textarea id="timeline-json" style="min-height: 130px;"></textarea>
+        </div>
+      </div>
+
+      <div class="section">
         <h2>Theme</h2>
         <div class="row-2">
           <div class="field">
@@ -351,6 +379,32 @@
         location: "Seoul, South Korea",
         status: "Building Github-Profile-Studio"
       },
+      introduce: {
+        enabled: true,
+        title: "Introduce",
+        italic: true,
+        paragraphs: [
+          [
+            "Always Accept New.",
+            "New tech, new domains, new tools. I don't stop at the unfamiliar.",
+            "I'd rather try and learn than let it pass. Embrace, build, grow."
+          ],
+          [
+            "새로운 기술, 새로운 도메인, 새로운 도구 앞에서 멈추지 않습니다.",
+            "막연한 낯설음 때문에 기회를 지나치기보다, 직접 부딪히고 배우는 쪽을 선택합니다.",
+            "수용하고, 구축하며, 그렇게 성장합니다."
+          ]
+        ]
+      },
+      timeline: {
+        enabled: true,
+        title: "Activity",
+        items: [
+          { period: "2026.09~Now", title: "Learning at University", description: "Seoul Cyber University (Department of Artificial Intelligence)", current: true },
+          { period: "2025.07~2026.09", title: "Developer in @missgoAuctionTeam @triplenine-holdings", description: "Company account @leesh0709" },
+          { period: "2023.03~2026.01", title: "High school graduation", description: "Busan Software Meister High School" }
+        ]
+      },
       theme: { preset: "minimal", accentColor: "#2F81F7", borderRadius: 12 },
       links: [{ label: "GitHub", url: "https://github.com/Jamkris" }],
       activity: {
@@ -380,10 +434,16 @@
         { name: "everything-gemini-code", description: "A harness engineering toolkit for Gemini CLI & Antigravity workflows.", language: "TypeScript", languageColor: "#3178C6", stars: 0, url: "https://github.com/Jamkris/everything-gemini-code" },
         { name: "Github-Gist-Status", description: "Automated GitHub activity & overview status generator.", language: "TypeScript", languageColor: "#3178C6", stars: 0, url: "https://github.com/Jamkris/Github-Gist-Status" }
       ],
-      layout: { width: 840, order: ["header", "activity", "stack", "projects"] }
+      layout: { width: 840, order: ["header", "introduce", "timeline", "activity", "stack", "projects"] }
     };
 
     const esc = (s) => String(s ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
+    const withMentions = (text, baseColor, accentColor) =>
+      String(text ?? "").split(/(@[A-Za-z0-9_-]+)/g).filter(Boolean).map((part) =>
+        part.startsWith("@")
+          ? `<tspan fill="${accentColor}" font-weight="600">${esc(part)}</tspan>`
+          : `<tspan fill="${baseColor}">${esc(part)}</tspan>`
+      ).join("");
     const estWidth = (text, size, bold = false) => {
       let w = 0;
       for (const ch of String(text ?? "")) {
@@ -449,6 +509,68 @@
         y += 22;
       } else y += 12;
       return frame(w, y, p.displayName, t, r, el.join(""));
+    }
+
+    function renderIntroduce(cfg, t, r) {
+      const w = cfg.layout.width || 840, px = 28, iw = w - px * 2, intro = cfg.introduce;
+      const el = [];
+      let y = 38;
+      el.push(`<text x="${px}" y="${y}" font-size="15" font-weight="700" fill="${t.text}">${esc(intro.title || "Introduce")}</text>`);
+      y += 14;
+      el.push(`<line x1="${px}" y1="${y}" x2="${w - px}" y2="${y}" stroke="${t.border}" />`);
+      y += 24;
+      const startY = y - 12;
+      const fs = intro.italic ? ` font-style="italic"` : "";
+      (intro.paragraphs || []).forEach((group, gi) => {
+        const color = gi === 0 ? t.text : t.textMuted;
+        for (const raw of group) {
+          for (const line of wrap(raw, iw - 18, 13.5, 4)) {
+            el.push(`<text x="${px + 14}" y="${y}" font-size="13.5" font-weight="${gi === 0 ? 500 : 400}"${fs} fill="${color}">${esc(line)}</text>`);
+            y += 22;
+          }
+        }
+        if (gi < intro.paragraphs.length - 1) y += 10;
+      });
+      if (y - 14 > startY) el.push(`<rect x="${px}" y="${startY}" width="3" height="${y - 14 - startY}" rx="1.5" fill="${t.accent}" />`);
+      return frame(w, Math.max(y + 12, 96), intro.title || "Introduce", t, r, el.join(""));
+    }
+
+    function renderTimeline(cfg, t, r) {
+      const w = cfg.layout.width || 840, px = 28, tl = cfg.timeline;
+      const el = [];
+      let y = 38;
+      el.push(`<text x="${px}" y="${y}" font-size="15" font-weight="700" fill="${t.text}">${esc(tl.title || "Activity")}</text>`);
+      y += 14;
+      el.push(`<line x1="${px}" y1="${y}" x2="${w - px}" y2="${y}" stroke="${t.border}" />`);
+      y += 26;
+      const railX = px + 6, cx = px + 24, dotYs = [], itemEl = [];
+      (tl.items || []).forEach((item, idx) => {
+        dotYs.push(y - 4);
+        const pw = estWidth(item.period, 11.5, true) + 16, py = y - 15;
+        itemEl.push(`<rect x="${cx}" y="${py}" width="${pw}" height="22" rx="6" fill="${item.current ? t.accentSoft : t.surface}" stroke="${item.current ? t.accent : t.border}" />`);
+        itemEl.push(`<text x="${cx + pw / 2}" y="${py + 15}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${item.current ? t.accent : t.textMuted}">${esc(item.period)}</text>`);
+        const tx = cx + pw + 12;
+        const tLines = wrap(item.title, Math.max(120, w - px - tx), 13.5, 2);
+        tLines.forEach((line, li) => {
+          itemEl.push(`<text x="${tx}" y="${y + li * 19}" font-size="13.5" font-weight="700">${withMentions(line, t.text, t.accent)}</text>`);
+        });
+        y += Math.max(1, tLines.length) * 19 + 4;
+        if (item.description) {
+          for (const line of wrap(item.description, w - px - cx, 12.5, 2)) {
+            itemEl.push(`<text x="${cx}" y="${y}" font-size="12.5">${withMentions(line, t.textMuted, t.accent)}</text>`);
+            y += 18;
+          }
+        }
+        if (idx < tl.items.length - 1) y += 16;
+      });
+      if (dotYs.length > 1) el.push(`<line x1="${railX}" y1="${dotYs[0]}" x2="${railX}" y2="${dotYs[dotYs.length - 1]}" stroke="${t.border}" stroke-width="1.5" />`);
+      (tl.items || []).forEach((item, idx) => {
+        const cy = dotYs[idx];
+        if (item.current) el.push(`<circle cx="${railX}" cy="${cy}" r="5.5" fill="${t.accentSoft}" /><circle cx="${railX}" cy="${cy}" r="3.5" fill="${t.accent}" />`);
+        else el.push(`<circle cx="${railX}" cy="${cy}" r="3.5" fill="${t.bg}" stroke="${t.textSubtle}" stroke-width="1.5" />`);
+      });
+      el.push(...itemEl);
+      return frame(w, Math.max(y + 14, 96), tl.title || "Activity", t, r, el.join(""));
     }
 
     function renderActivity(cfg, t, r) {
@@ -545,7 +667,14 @@
 
     function buildSnippet(cfg) {
       const base = `https://raw.githubusercontent.com/${cfg.repository.owner}/${cfg.repository.name}/${cfg.repository.branch || "main"}/dist`;
-      const sections = ["header", ...(cfg.activity.enabled ? ["activity"] : []), ...(cfg.techStack.length ? ["stack"] : []), ...(cfg.projects.length ? ["projects"] : [])];
+      const sections = [
+        "header",
+        ...(cfg.introduce?.enabled && cfg.introduce.paragraphs?.length ? ["introduce"] : []),
+        ...(cfg.timeline?.enabled && cfg.timeline.items?.length ? ["timeline"] : []),
+        ...(cfg.activity.enabled ? ["activity"] : []),
+        ...(cfg.techStack.length ? ["stack"] : []),
+        ...(cfg.projects.length ? ["projects"] : [])
+      ];
       return sections.map((s) => `<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="${base}/${s}-dark.svg" />\n  <source media="(prefers-color-scheme: light)" srcset="${base}/${s}-light.svg" />\n  <img alt="${s}" src="${base}/${s}-light.svg" width="100%" />\n</picture>`).join("\n\n");
     }
 
@@ -558,6 +687,11 @@
       document.getElementById("profile-bio").value = config.profile.bio || "";
       document.getElementById("profile-status").value = config.profile.status || "";
       document.getElementById("profile-location").value = config.profile.location || "";
+      document.getElementById("introduce-enabled").checked = config.introduce.enabled;
+      document.getElementById("introduce-italic").checked = config.introduce.italic;
+      document.getElementById("introduce-json").value = JSON.stringify(config.introduce.paragraphs, null, 2);
+      document.getElementById("timeline-enabled").checked = config.timeline.enabled;
+      document.getElementById("timeline-json").value = JSON.stringify(config.timeline.items, null, 2);
       document.getElementById("theme-preset").value = config.theme.preset;
       document.getElementById("theme-radius").value = config.theme.borderRadius;
       document.getElementById("theme-accent").value = config.theme.accentColor || "";
@@ -595,6 +729,8 @@
       });
 
       const cards = [renderHeader(config, theme, r)];
+      if (config.introduce?.enabled && config.introduce.paragraphs?.length) cards.push(renderIntroduce(config, theme, r));
+      if (config.timeline?.enabled && config.timeline.items?.length) cards.push(renderTimeline(config, theme, r));
       if (config.activity.enabled) cards.push(renderActivity(config, theme, r));
       if (config.techStack.length) cards.push(renderStack(config, theme, r));
       if (config.projects.length) cards.push(renderProjects(config, theme, r));
@@ -618,6 +754,11 @@
     bindInput("profile-bio", (el) => { config.profile.bio = el.value; });
     bindInput("profile-status", (el) => { config.profile.status = el.value; });
     bindInput("profile-location", (el) => { config.profile.location = el.value; });
+    document.getElementById("introduce-enabled").addEventListener("change", (e) => { config.introduce.enabled = e.target.checked; render(); });
+    document.getElementById("introduce-italic").addEventListener("change", (e) => { config.introduce.italic = e.target.checked; render(); });
+    bindInput("introduce-json", (el) => { try { config.introduce.paragraphs = JSON.parse(el.value); } catch {} });
+    document.getElementById("timeline-enabled").addEventListener("change", (e) => { config.timeline.enabled = e.target.checked; render(); });
+    bindInput("timeline-json", (el) => { try { config.timeline.items = JSON.parse(el.value); } catch {} });
     bindInput("theme-preset", (el) => { config.theme.preset = el.value; });
     bindInput("theme-radius", (el) => { config.theme.borderRadius = Number(el.value || 0); });
     bindInput("theme-accent", (el) => { config.theme.accentColor = el.value.trim() || undefined; });
