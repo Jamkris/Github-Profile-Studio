@@ -5,36 +5,40 @@
   <text x="28" y="38" font-size="15" font-weight="700" fill="#E6EDF3">Activity &amp; Overview</text>
   <text x="812" y="38" text-anchor="end" font-size="12" font-weight="500" fill="#6E7681">Last 30 Days</text>
   <rect x="28" y="54" width="187" height="64" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1" />
-  <text x="42" y="82" font-size="20" font-weight="700" fill="#E6EDF3">128</text>
+  <text x="42" y="82" font-size="20" font-weight="700" fill="#E6EDF3">13</text>
   <text x="42" y="102" font-size="11.5" font-weight="500" fill="#8B949E">Commits</text>
   <rect x="227" y="54" width="187" height="64" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1" />
-  <text x="241" y="82" font-size="20" font-weight="700" fill="#E6EDF3">19</text>
+  <text x="241" y="82" font-size="20" font-weight="700" fill="#E6EDF3">0</text>
   <text x="241" y="102" font-size="11.5" font-weight="500" fill="#8B949E">Pull Requests</text>
   <rect x="426" y="54" width="187" height="64" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1" />
-  <text x="440" y="82" font-size="20" font-weight="700" fill="#E6EDF3">14</text>
+  <text x="440" y="82" font-size="20" font-weight="700" fill="#E6EDF3">0</text>
   <text x="440" y="102" font-size="11.5" font-weight="500" fill="#8B949E">Issues</text>
   <rect x="625" y="54" width="187" height="64" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1" />
-  <text x="639" y="82" font-size="20" font-weight="700" fill="#E6EDF3">21d</text>
+  <text x="639" y="82" font-size="20" font-weight="700" fill="#E6EDF3">31d</text>
   <text x="639" y="102" font-size="11.5" font-weight="500" fill="#8B949E">Current Streak</text>
   <text x="28" y="140" font-size="12" font-weight="600" fill="#8B949E">Top Languages</text>
   <clipPath id="lang-bar-clip"><rect x="28" y="150" width="784" height="10" rx="5" /></clipPath>
   <rect x="28" y="150" width="784" height="10" rx="5" fill="#21262D" />
-  <rect x="28" y="150" width="376" height="10" fill="#3178C6" clip-path="url(#lang-bar-clip)" />
-  <rect x="404" y="150" width="172" height="10" fill="#F1E05A" clip-path="url(#lang-bar-clip)" />
-  <rect x="576" y="150" width="141" height="10" fill="#3572A5" clip-path="url(#lang-bar-clip)" />
-  <rect x="717" y="150" width="95" height="10" fill="#89E051" clip-path="url(#lang-bar-clip)" />
-  <circle cx="32" cy="174" r="4" fill="#3178C6" />
-  <text x="42" y="178" font-size="12" font-weight="500" fill="#E6EDF3">TypeScript</text>
-  <text x="116" y="178" font-size="12" font-weight="400" fill="#6E7681">48%</text>
-  <circle cx="157" cy="174" r="4" fill="#F1E05A" />
-  <text x="167" y="178" font-size="12" font-weight="500" fill="#E6EDF3">JavaScript</text>
-  <text x="241" y="178" font-size="12" font-weight="400" fill="#6E7681">22%</text>
-  <circle cx="282" cy="174" r="4" fill="#3572A5" />
-  <text x="292" y="178" font-size="12" font-weight="500" fill="#E6EDF3">Python</text>
-  <text x="340" y="178" font-size="12" font-weight="400" fill="#6E7681">18%</text>
-  <circle cx="382" cy="174" r="4" fill="#89E051" />
-  <text x="392" y="178" font-size="12" font-weight="500" fill="#E6EDF3">Shell</text>
-  <text x="428" y="178" font-size="12" font-weight="400" fill="#6E7681">12%</text>
+  <rect x="28" y="150" width="220" height="10" fill="#fcb32c" clip-path="url(#lang-bar-clip)" />
+  <rect x="248" y="150" width="220" height="10" fill="#f1e05a" clip-path="url(#lang-bar-clip)" />
+  <rect x="468" y="150" width="180" height="10" fill="#3178c6" clip-path="url(#lang-bar-clip)" />
+  <rect x="648" y="150" width="110" height="10" fill="#3572A5" clip-path="url(#lang-bar-clip)" />
+  <rect x="758" y="150" width="54" height="10" fill="#663399" clip-path="url(#lang-bar-clip)" />
+  <circle cx="32" cy="174" r="4" fill="#fcb32c" />
+  <text x="42" y="178" font-size="12" font-weight="500" fill="#E6EDF3">MDX</text>
+  <text x="72" y="178" font-size="12" font-weight="400" fill="#6E7681">28%</text>
+  <circle cx="116" cy="174" r="4" fill="#f1e05a" />
+  <text x="126" y="178" font-size="12" font-weight="500" fill="#E6EDF3">JavaScript</text>
+  <text x="200" y="178" font-size="12" font-weight="400" fill="#6E7681">28%</text>
+  <circle cx="241" cy="174" r="4" fill="#3178c6" />
+  <text x="251" y="178" font-size="12" font-weight="500" fill="#E6EDF3">TypeScript</text>
+  <text x="325" y="178" font-size="12" font-weight="400" fill="#6E7681">23%</text>
+  <circle cx="366" cy="174" r="4" fill="#3572A5" />
+  <text x="376" y="178" font-size="12" font-weight="500" fill="#E6EDF3">Python</text>
+  <text x="424" y="178" font-size="12" font-weight="400" fill="#6E7681">14%</text>
+  <circle cx="466" cy="174" r="4" fill="#663399" />
+  <text x="476" y="178" font-size="12" font-weight="500" fill="#E6EDF3">CSS</text>
+  <text x="503" y="178" font-size="12" font-weight="400" fill="#6E7681">7%</text>
   <line x1="28" y1="200" x2="812" y2="200" stroke="#30363D" stroke-width="1" />
   <circle cx="32" cy="218" r="2.5" fill="#2F81F7" />
   <text x="44" y="222" font-size="12.5" font-weight="400" fill="#8B949E">Most active window: Evening (KST)</text>
