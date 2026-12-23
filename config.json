@@ -124,13 +124,22 @@
 			"url": "https://github.com/Jamkris/git-env-manager"
 		},
 		{
-			"name": "gemini-cli-ko",
+			"name": "Gemini-CLI-KO",
 			"description": "Korean documentation and guides for Gemini CLI.",
 			"language": "Markdown",
 			"languageColor": "#083FA1",
 			"stars": 10,
 			"forks": 0,
 			"url": "https://github.com/Jamkris/gemini-cli-ko"
+		},
+		{
+			"name": "Github-Gist-Status",
+			"description": "A profile widget that keeps your pinned Gists alive.",
+			"language": "TypeScript",
+			"languageColor": "#3178C6",
+			"stars": 10,
+			"forks": 0,
+			"url": "https://github.com/Jamkris/Github-Gist-Status"
 		}
 	],
 	"layout": {
