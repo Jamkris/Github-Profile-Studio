@@ -103,6 +103,15 @@
 			"url": "https://github.com/Jamkris/Bastion"
 		},
 		{
+			"name": "Git-Profile-Studio",
+			"description": "A tool to generate a GitHub profile README with a simple configuration.",
+			"language": "TypeScript",
+			"stars": 97,
+			"forks": 25,
+			"release": "v1.3.15",
+			"url": "https://github.com/Jamkris/Github-Profile-Studio"
+		},
+		{
 			"name": "Everything-Gemini-Code",
 			"description": "A harness engineering toolkit for Gemini CLI & Antigravity workflows.",
 			"language": "TypeScript",
