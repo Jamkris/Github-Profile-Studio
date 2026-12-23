@@ -7,22 +7,12 @@ export function renderIntroduceCard(
   theme: ThemeTokens
 ): string {
   const width = config.layout.width;
-  const padX = 28;
+  const padX = 16;
   const innerWidth = width - padX * 2;
   const { title, italic, paragraphs } = config.introduce;
 
   const elements: string[] = [];
-  let cursorY = 38;
-
-  // Section title + subtle divider
-  elements.push(
-    `  <text x="${padX}" y="${cursorY}" font-size="15" font-weight="700" fill="${theme.text}">${escapeXml(title)}</text>`
-  );
-  cursorY += 14;
-  elements.push(
-    `  <line x1="${padX}" y1="${cursorY}" x2="${width - padX}" y2="${cursorY}" stroke="${theme.border}" stroke-width="1" />`
-  );
-  cursorY += 24;
+  let cursorY = 26;
 
   const fontStyle = italic ? ` font-style="italic"` : "";
   const textX = padX + 14;
@@ -55,7 +45,7 @@ export function renderIntroduceCard(
     );
   }
 
-  const height = Math.max(cursorY + 12, 96);
+  const height = Math.max(cursorY + 6, 48);
 
   return renderSvgFrame({
     width,

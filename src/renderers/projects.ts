@@ -140,5 +140,6 @@ export function renderProjectCard(
     title: project.name,
     theme,
     body: elements.join("\n"),
+    bordered: true,
   });
 }

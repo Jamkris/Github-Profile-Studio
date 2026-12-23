@@ -32,21 +32,11 @@ export function renderTimelineCard(
   theme: ThemeTokens
 ): string {
   const width = config.layout.width;
-  const padX = 28;
+  const padX = 16;
   const { title, items } = config.timeline;
 
   const elements: string[] = [];
-  let cursorY = 38;
-
-  // Section title + subtle divider
-  elements.push(
-    `  <text x="${padX}" y="${cursorY}" font-size="15" font-weight="700" fill="${theme.text}">${escapeXml(title)}</text>`
-  );
-  cursorY += 14;
-  elements.push(
-    `  <line x1="${padX}" y1="${cursorY}" x2="${width - padX}" y2="${cursorY}" stroke="${theme.border}" stroke-width="1" />`
-  );
-  cursorY += 26;
+  let cursorY = 26;
 
   const railX = padX + 6;
   const contentX = padX + 24;
@@ -122,7 +112,7 @@ export function renderTimelineCard(
 
   elements.push(...itemElements);
 
-  const height = Math.max(cursorY + 14, 96);
+  const height = Math.max(cursorY + 10, 48);
 
   return renderSvgFrame({
     width,

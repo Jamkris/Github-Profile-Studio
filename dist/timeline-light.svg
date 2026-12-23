@@ -1,25 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="247" viewBox="0 0 840 247" role="img" aria-label="Activity">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="191" viewBox="0 0 840 191" role="img" aria-label="Activity">
   <title>Activity</title>
-  <rect x="0.5" y="0.5" width="839" height="246" rx="12" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1" />
+  <rect x="0" y="0" width="840" height="191" rx="12" fill="#FFFFFF" />
   <g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
-  <text x="28" y="38" font-size="15" font-weight="700" fill="#1F2328">Activity</text>
-  <line x1="28" y1="52" x2="812" y2="52" stroke="#D0D7DE" stroke-width="1" />
-  <line x1="34" y1="74" x2="34" y2="188" stroke="#D0D7DE" stroke-width="1.5" />
-  <circle cx="34" cy="74" r="5.5" fill="#DDF4FF" />
-  <circle cx="34" cy="74" r="3.5" fill="#2F81F7" />
-  <circle cx="34" cy="131" r="3.5" fill="#FFFFFF" stroke="#6E7781" stroke-width="1.5" />
-  <circle cx="34" cy="188" r="3.5" fill="#FFFFFF" stroke="#6E7781" stroke-width="1.5" />
-  <rect x="52" y="63" width="89" height="22" rx="6" fill="#DDF4FF" stroke="#2F81F7" stroke-width="1" />
-  <text x="96.5" y="78" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2F81F7">2026.09~Now</text>
-  <text x="153" y="78" font-size="13.5" font-weight="700"><tspan fill="#1F2328">Learning at University</tspan></text>
-  <text x="52" y="101" font-size="12.5" font-weight="400"><tspan fill="#59636E">Seoul Cyber University (Department of Artificial Intelligence)</tspan></text>
-  <rect x="52" y="120" width="114" height="22" rx="6" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1" />
-  <text x="109" y="135" text-anchor="middle" font-size="11.5" font-weight="600" fill="#59636E">2025.07~2026.09</text>
-  <text x="178" y="135" font-size="13.5" font-weight="700"><tspan fill="#1F2328">Developer in </tspan><tspan fill="#2F81F7" font-weight="600">@missgoAuctionTeam</tspan><tspan fill="#1F2328"> </tspan><tspan fill="#2F81F7" font-weight="600">@triplenine-holdings</tspan></text>
-  <text x="52" y="158" font-size="12.5" font-weight="400"><tspan fill="#59636E">Company account </tspan><tspan fill="#2F81F7" font-weight="600">@leesh0709</tspan></text>
-  <rect x="52" y="177" width="114" height="22" rx="6" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1" />
-  <text x="109" y="192" text-anchor="middle" font-size="11.5" font-weight="600" fill="#59636E">2023.03~2026.01</text>
-  <text x="178" y="192" font-size="13.5" font-weight="700"><tspan fill="#1F2328">High school graduation</tspan></text>
-  <text x="52" y="215" font-size="12.5" font-weight="400"><tspan fill="#59636E">Busan Software Meister High School</tspan></text>
+  <line x1="22" y1="22" x2="22" y2="136" stroke="#D0D7DE" stroke-width="1.5" />
+  <circle cx="22" cy="22" r="5.5" fill="#DDF4FF" />
+  <circle cx="22" cy="22" r="3.5" fill="#2F81F7" />
+  <circle cx="22" cy="79" r="3.5" fill="#FFFFFF" stroke="#6E7781" stroke-width="1.5" />
+  <circle cx="22" cy="136" r="3.5" fill="#FFFFFF" stroke="#6E7781" stroke-width="1.5" />
+  <rect x="40" y="11" width="89" height="22" rx="6" fill="#DDF4FF" stroke="#2F81F7" stroke-width="1" />
+  <text x="84.5" y="26" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2F81F7">2026.09~Now</text>
+  <text x="141" y="26" font-size="13.5" font-weight="700"><tspan fill="#1F2328">Learning at University</tspan></text>
+  <text x="40" y="49" font-size="12.5" font-weight="400"><tspan fill="#59636E">Seoul Cyber University (Department of Artificial Intelligence)</tspan></text>
+  <rect x="40" y="68" width="114" height="22" rx="6" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1" />
+  <text x="97" y="83" text-anchor="middle" font-size="11.5" font-weight="600" fill="#59636E">2025.07~2026.09</text>
+  <text x="166" y="83" font-size="13.5" font-weight="700"><tspan fill="#1F2328">Developer in </tspan><tspan fill="#2F81F7" font-weight="600">@missgoAuctionTeam</tspan><tspan fill="#1F2328"> </tspan><tspan fill="#2F81F7" font-weight="600">@triplenine-holdings</tspan></text>
+  <text x="40" y="106" font-size="12.5" font-weight="400"><tspan fill="#59636E">Company account </tspan><tspan fill="#2F81F7" font-weight="600">@leesh0709</tspan></text>
+  <rect x="40" y="125" width="114" height="22" rx="6" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1" />
+  <text x="97" y="140" text-anchor="middle" font-size="11.5" font-weight="600" fill="#59636E">2023.03~2026.01</text>
+  <text x="166" y="140" font-size="13.5" font-weight="700"><tspan fill="#1F2328">High school graduation</tspan></text>
+  <text x="40" y="163" font-size="12.5" font-weight="400"><tspan fill="#59636E">Busan Software Meister High School</tspan></text>
   </g>
 </svg>

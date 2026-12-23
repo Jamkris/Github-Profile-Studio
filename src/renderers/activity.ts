@@ -32,7 +32,7 @@ export function renderActivityCard(
   theme: ThemeTokens
 ): string {
   const width = config.layout.width;
-  const padX = 28;
+  const padX = 2;
   const innerWidth = width - padX * 2;
   const { title, activityTitle, overviewTitle, allCommits, timeOfDay, overview } =
     config.activity;
@@ -43,7 +43,7 @@ export function renderActivityCard(
 
   const gap = 14;
   const winW = Math.floor((innerWidth - gap) / 2);
-  const winTop = 66;
+  const winTop = 2;
   const winHeaderH = 34;
   const winBodyPadY = 16;
   const winH = 196;
@@ -53,10 +53,7 @@ export function renderActivityCard(
   const leftX = padX;
   const rightX = padX + winW + gap;
 
-  const elements: string[] = [
-    `  <text x="${padX}" y="38" font-size="15" font-weight="700" fill="${theme.text}">${escapeXml(title)}</text>`,
-    `  <line x1="${padX}" y1="50" x2="${width - padX}" y2="50" stroke="${theme.border}" stroke-width="1" />`,
-  ];
+  const elements: string[] = [];
 
   // Left macOS window: Commit Activity
   elements.push(
@@ -80,7 +77,7 @@ export function renderActivityCard(
   ];
   const totalTimeCommits = timeRows.reduce((sum, r) => sum + r.count, 0) || 1;
 
-  const barStartX = leftX + 188;
+  const barStartX = leftX + 190;
   const pctRightX = leftX + winW - 14;
   const barW = Math.max(60, pctRightX - 54 - barStartX);
 
@@ -139,7 +136,7 @@ export function renderActivityCard(
     );
   });
 
-  const height = winTop + winH + 22;
+  const height = winTop + winH + 2;
 
   return renderSvgFrame({
     width,

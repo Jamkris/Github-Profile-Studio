@@ -94,6 +94,7 @@ export interface SvgFrameOptions {
   title: string;
   theme: ThemeTokens;
   body: string;
+  bordered?: boolean;
 }
 
 export function renderSvgFrame({
@@ -102,12 +103,17 @@ export function renderSvgFrame({
   title,
   theme,
   body,
+  bordered = false,
 }: SvgFrameOptions): string {
   const r = theme.radius;
+  const bgRect = bordered
+    ? `  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="${r}" fill="${theme.bg}" stroke="${theme.border}" stroke-width="1" />`
+    : `  <rect x="0" y="0" width="${width}" height="${height}" rx="${r}" fill="${theme.bg}" />`;
+
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(title)}">`,
     `  <title>${escapeXml(title)}</title>`,
-    `  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="${r}" fill="${theme.bg}" stroke="${theme.border}" stroke-width="1" />`,
+    bgRect,
     `  <g font-family="${escapeXml(theme.fontFamily)}">`,
     body,
     `  </g>`,
