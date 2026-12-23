@@ -77,11 +77,28 @@
 </p>
 
 <p>
-<a href="https://github.com/Jamkris/Github-Gist-Status">
+<a href="https://github.com/Chaellimi/Chaellimi_Web">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/github-gist-status-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/github-gist-status-light.svg" />
-  <img alt="Github-Gist-Status" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/github-gist-status-light.svg" width="413" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/chaellimi-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/chaellimi-light.svg" />
+  <img alt="Chaellimi" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/chaellimi-light.svg" width="413" />
+</picture>
+</a>
+<a href="https://github.com/Jing5s/Carrier_Web">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/carrier-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/carrier-light.svg" />
+  <img alt="Carrier" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/carrier-light.svg" width="413" />
+</picture>
+</a>
+</p>
+
+<p>
+<a href="https://github.com/HASH-SQUAD/Harp_Web">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/harp-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/harp-light.svg" />
+  <img alt="HARP" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/harp-light.svg" width="413" />
 </picture>
 </a>
 </p>
