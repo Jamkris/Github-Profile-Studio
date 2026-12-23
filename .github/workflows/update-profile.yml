@@ -1,0 +1,56 @@
+name: Update Profile Cards
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "config.json"
+      - "src/**"
+  schedule:
+    # Daily at 00:00 UTC (09:00 KST)
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "yarn"
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Build SVG cards and README snippet
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+        run: yarn build
+
+      - name: Commit updated dist assets
+        run: |
+          if [ -z "$(git status --porcelain dist/)" ]; then
+            echo "No changes in dist/, skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/
+          git commit -m "chore: update profile SVG cards"
+          git push
+
+      - name: Sync profile README (optional)
+        if: ${{ vars.TARGET_REPO != '' }}
+        env:
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+          TARGET_REPO: ${{ vars.TARGET_REPO }}
+        run: yarn sync:readme

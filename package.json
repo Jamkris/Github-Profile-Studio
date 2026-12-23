@@ -1,0 +1,26 @@
+{
+  "name": "github-profile-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Config-driven GitHub Profile README studio that generates unified light/dark SVG cards and Markdown snippets.",
+  "type": "module",
+  "scripts": {
+    "build": "node --import tsx/esm src/index.ts",
+    "build:offline": "node --import tsx/esm src/index.ts --offline",
+    "preview": "node --import tsx/esm src/preview.ts",
+    "sync:readme": "node --import tsx/esm src/sync-readme.ts",
+    "test": "node --import tsx/esm --test tests/**/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

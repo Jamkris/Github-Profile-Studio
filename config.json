@@ -1,0 +1,91 @@
+{
+  "$schema": "./config.schema.json",
+  "repository": {
+    "owner": "Jamkris",
+    "name": "Github-Profile-Studio",
+    "branch": "main"
+  },
+  "profile": {
+    "username": "Jamkris",
+    "displayName": "SeungHyun Lee",
+    "role": "Software Engineer",
+    "bio": "Nothing Changes If You Don't Try. Building developer tools, web experiences, and open-source workflows.",
+    "location": "Seoul, South Korea",
+    "status": "Building Github-Profile-Studio"
+  },
+  "theme": {
+    "preset": "minimal",
+    "accentColor": "#2F81F7",
+    "borderRadius": 12
+  },
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/Jamkris" }
+  ],
+  "activity": {
+    "enabled": true,
+    "sync": true,
+    "days": 30,
+    "title": "Activity & Overview",
+    "period": "Last 30 Days",
+    "stats": {
+      "commits": 128,
+      "pullRequests": 19,
+      "issues": 14,
+      "streakDays": 21
+    },
+    "languages": [
+      { "name": "TypeScript", "percent": 48, "color": "#3178C6" },
+      { "name": "JavaScript", "percent": 22, "color": "#F1E05A" },
+      { "name": "Python", "percent": 18, "color": "#3572A5" },
+      { "name": "Shell", "percent": 12, "color": "#89E051" }
+    ],
+    "highlights": [
+      "Most active window: Evening (KST)",
+      "Primary focus: Open-source developer tooling"
+    ]
+  },
+  "techStack": [
+    {
+      "category": "Languages",
+      "items": ["TypeScript", "JavaScript", "Python", "Shell"]
+    },
+    {
+      "category": "Frameworks & Runtime",
+      "items": ["React", "Next.js", "Node.js", "Tailwind CSS"]
+    },
+    {
+      "category": "Tools & Infra",
+      "items": ["GitHub Actions", "Docker", "Yarn", "Git"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "everything-gemini-code",
+      "description": "A harness engineering toolkit for Gemini CLI & Antigravity workflows.",
+      "language": "TypeScript",
+      "languageColor": "#3178C6",
+      "stars": 0,
+      "url": "https://github.com/Jamkris/everything-gemini-code"
+    },
+    {
+      "name": "Github-Gist-Status",
+      "description": "Automated GitHub activity & overview status generator.",
+      "language": "TypeScript",
+      "languageColor": "#3178C6",
+      "stars": 0,
+      "url": "https://github.com/Jamkris/Github-Gist-Status"
+    },
+    {
+      "name": "gemini-cli-ko",
+      "description": "Korean documentation and guides for Gemini CLI.",
+      "language": "Markdown",
+      "languageColor": "#083FA1",
+      "stars": 0,
+      "url": "https://github.com/Jamkris/gemini-cli-ko"
+    }
+  ],
+  "layout": {
+    "width": 840,
+    "order": ["header", "activity", "stack", "projects"]
+  }
+}

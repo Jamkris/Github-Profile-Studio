@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="268" viewBox="0 0 840 268" role="img" aria-label="Activity &amp; Overview">
+  <title>Activity &amp; Overview</title>
+  <rect x="0.5" y="0.5" width="839" height="267" rx="12" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1" />
+  <g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+  <text x="28" y="38" font-size="15" font-weight="700" fill="#1F2328">Activity &amp; Overview</text>
+  <text x="812" y="38" text-anchor="end" font-size="12" font-weight="500" fill="#6E7781">Last 30 Days</text>
+  <rect x="28" y="54" width="187" height="64" rx="8" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1" />
+  <text x="42" y="82" font-size="20" font-weight="700" fill="#1F2328">128</text>
+  <text x="42" y="102" font-size="11.5" font-weight="500" fill="#59636E">Commits</text>
+  <rect x="227" y="54" width="187" height="64" rx="8" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1" />
+  <text x="241" y="82" font-size="20" font-weight="700" fill="#1F2328">19</text>
+  <text x="241" y="102" font-size="11.5" font-weight="500" fill="#59636E">Pull Requests</text>
+  <rect x="426" y="54" width="187" height="64" rx="8" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1" />
+  <text x="440" y="82" font-size="20" font-weight="700" fill="#1F2328">14</text>
+  <text x="440" y="102" font-size="11.5" font-weight="500" fill="#59636E">Issues</text>
+  <rect x="625" y="54" width="187" height="64" rx="8" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1" />
+  <text x="639" y="82" font-size="20" font-weight="700" fill="#1F2328">21d</text>
+  <text x="639" y="102" font-size="11.5" font-weight="500" fill="#59636E">Current Streak</text>
+  <text x="28" y="140" font-size="12" font-weight="600" fill="#59636E">Top Languages</text>
+  <clipPath id="lang-bar-clip"><rect x="28" y="150" width="784" height="10" rx="5" /></clipPath>
+  <rect x="28" y="150" width="784" height="10" rx="5" fill="#EAEEF2" />
+  <rect x="28" y="150" width="376" height="10" fill="#3178C6" clip-path="url(#lang-bar-clip)" />
+  <rect x="404" y="150" width="172" height="10" fill="#F1E05A" clip-path="url(#lang-bar-clip)" />
+  <rect x="576" y="150" width="141" height="10" fill="#3572A5" clip-path="url(#lang-bar-clip)" />
+  <rect x="717" y="150" width="95" height="10" fill="#89E051" clip-path="url(#lang-bar-clip)" />
+  <circle cx="32" cy="174" r="4" fill="#3178C6" />
+  <text x="42" y="178" font-size="12" font-weight="500" fill="#1F2328">TypeScript</text>
+  <text x="116" y="178" font-size="12" font-weight="400" fill="#6E7781">48%</text>
+  <circle cx="157" cy="174" r="4" fill="#F1E05A" />
+  <text x="167" y="178" font-size="12" font-weight="500" fill="#1F2328">JavaScript</text>
+  <text x="241" y="178" font-size="12" font-weight="400" fill="#6E7781">22%</text>
+  <circle cx="282" cy="174" r="4" fill="#3572A5" />
+  <text x="292" y="178" font-size="12" font-weight="500" fill="#1F2328">Python</text>
+  <text x="340" y="178" font-size="12" font-weight="400" fill="#6E7781">18%</text>
+  <circle cx="382" cy="174" r="4" fill="#89E051" />
+  <text x="392" y="178" font-size="12" font-weight="500" fill="#1F2328">Shell</text>
+  <text x="428" y="178" font-size="12" font-weight="400" fill="#6E7781">12%</text>
+  <line x1="28" y1="200" x2="812" y2="200" stroke="#D0D7DE" stroke-width="1" />
+  <circle cx="32" cy="218" r="2.5" fill="#2F81F7" />
+  <text x="44" y="222" font-size="12.5" font-weight="400" fill="#59636E">Most active window: Evening (KST)</text>
+  <circle cx="32" cy="238" r="2.5" fill="#2F81F7" />
+  <text x="44" y="242" font-size="12.5" font-weight="400" fill="#59636E">Primary focus: Open-source developer tooling</text>
+  </g>
+</svg>
