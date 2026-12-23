@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Github-Profile-Studio — Config Builder</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --panel-alt: #21262d;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #2f81f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 24px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+    .brand-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #12263f;
+      color: #58a6ff;
+      border: 1px solid #1f4b82;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, .file-btn {
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--panel-alt);
+      color: var(--text);
+      cursor: pointer;
+    }
+    button:hover, .file-btn:hover { border-color: var(--muted); }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    button.primary:hover { filter: brightness(1.08); }
+    .workspace {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      min-height: calc(100vh - 58px);
+    }
+    @media (max-width: 1024px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    .sidebar {
+      border-right: 1px solid var(--border);
+      padding: 20px;
+      overflow-y: auto;
+      background: var(--panel);
+    }
+    .section {
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section:last-child { border-bottom: none; }
+    .section h2 {
+      margin: 0 0 12px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .field { margin-bottom: 10px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input[type="text"],
+    .field input[type="number"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+    }
+    .field textarea { min-height: 64px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 8px; }
+    .preview-pane {
+      padding: 24px;
+      overflow-y: auto;
+      transition: background 0.15s ease;
+    }
+    .preview-pane.light-canvas { background: #ffffff; color: #1f2328; }
+    .preview-pane.dark-canvas { background: #0d1117; color: #e6edf3; }
+    .preview-toolbar {
+      max-width: 840px;
+      margin: 0 auto 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill-btn.active { border-color: var(--accent); color: #58a6ff; }
+    .cards-stack {
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .cards-stack svg { width: 100%; height: auto; display: block; }
+    .output-box {
+      max-width: 840px;
+      margin: 26px auto 0;
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+    }
+    .output-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    pre {
+      margin: 0;
+      padding: 12px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.45;
+      max-height: 280px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>Github-Profile-Studio</span>
+      <span class="brand-badge">Web Config Builder</span>
+    </div>
+    <div class="actions">
+      <label class="file-btn">
+        Import config.json
+        <input type="file" id="import-file" accept=".json" hidden />
+      </label>
+      <button id="copy-config-btn">Copy config.json</button>
+      <button id="download-config-btn" class="primary">Download config.json</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="section">
+        <h2>Repository</h2>
+        <div class="row-2">
+          <div class="field">
+            <label for="repo-owner">Owner</label>
+            <input id="repo-owner" type="text" />
+          </div>
+          <div class="field">
+            <label for="repo-name">Repo Name</label>
+            <input id="repo-name" type="text" />
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Profile</h2>
+        <div class="row-2">
+          <div class="field">
+            <label for="profile-name">Display Name</label>
+            <input id="profile-name" type="text" />
+          </div>
+          <div class="field">
+            <label for="profile-username">GitHub Username</label>
+            <input id="profile-username" type="text" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="profile-role">Role</label>
+          <input id="profile-role" type="text" />
+        </div>
+        <div class="field">
+          <label for="profile-bio">Bio</label>
+          <textarea id="profile-bio"></textarea>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="profile-status">Status</label>
+            <input id="profile-status" type="text" />
+          </div>
+          <div class="field">
+            <label for="profile-location">Location</label>
+            <input id="profile-location" type="text" />
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Theme</h2>
+        <div class="row-2">
+          <div class="field">
+            <label for="theme-preset">Preset</label>
+            <select id="theme-preset">
+              <option value="minimal">minimal</option>
+              <option value="tokyo-night">tokyo-night</option>
+              <option value="catppuccin">catppuccin</option>
+              <option value="terminal">terminal</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="theme-radius">Border Radius</label>
+            <input id="theme-radius" type="number" min="0" max="24" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="theme-accent">Accent Color (Hex)</label>
+          <input id="theme-accent" type="text" placeholder="#2F81F7" />
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Activity &amp; Overview</h2>
+        <label class="checkbox-row">
+          <input id="activity-enabled" type="checkbox" />
+          <span>Show Activity &amp; Overview Card</span>
+        </label>
+        <div class="row-2">
+          <div class="field">
+            <label for="stat-commits">Commits</label>
+            <input id="stat-commits" type="number" min="0" />
+          </div>
+          <div class="field">
+            <label for="stat-prs">Pull Requests</label>
+            <input id="stat-prs" type="number" min="0" />
+          </div>
+          <div class="field">
+            <label for="stat-issues">Issues</label>
+            <input id="stat-issues" type="number" min="0" />
+          </div>
+          <div class="field">
+            <label for="stat-streak">Streak (Days)</label>
+            <input id="stat-streak" type="number" min="0" />
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Tech Stack (JSON)</h2>
+        <div class="field">
+          <textarea id="stack-json" style="min-height: 110px;"></textarea>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Featured Projects (JSON)</h2>
+        <div class="field">
+          <textarea id="projects-json" style="min-height: 130px;"></textarea>
+        </div>
+      </div>
+    </aside>
+
+    <section id="preview-pane" class="preview-pane dark-canvas">
+      <div class="preview-toolbar">
+        <div class="pill-group" id="preset-pills"></div>
+        <button id="mode-toggle-btn">Switch to Light Mode</button>
+      </div>
+      <div id="cards-stack" class="cards-stack"></div>
+      <div class="output-box">
+        <div class="output-head">
+          <span>Generated README-SNIPPET.md</span>
+          <button id="copy-snippet-btn">Copy Snippet</button>
+        </div>
+        <pre id="snippet-preview"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SYSTEM_FONT = "Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif";
+    const MONO_FONT = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
+
+    const THEMES = {
+      minimal: {
+        light: { bg: "#FFFFFF", surface: "#F6F8FA", border: "#D0D7DE", text: "#1F2328", textMuted: "#59636E", textSubtle: "#6E7781", accent: "#0969DA", accentSoft: "#DDF4FF", chipBg: "#F6F8FA", chipBorder: "#D0D7DE", chipText: "#1F2328", barTrack: "#EAEEF2", statusDot: "#1A7F37", fontFamily: SYSTEM_FONT },
+        dark: { bg: "#0D1117", surface: "#161B22", border: "#30363D", text: "#E6EDF3", textMuted: "#8B949E", textSubtle: "#6E7681", accent: "#2F81F7", accentSoft: "#12263F", chipBg: "#161B22", chipBorder: "#30363D", chipText: "#E6EDF3", barTrack: "#21262D", statusDot: "#3FB950", fontFamily: SYSTEM_FONT }
+      },
+      "tokyo-night": {
+        light: { bg: "#E1E2E7", surface: "#D5D6DB", border: "#B4B5B9", text: "#3760BF", textMuted: "#6172B0", textSubtle: "#848CB5", accent: "#2E7DE9", accentSoft: "#CAD8F2", chipBg: "#D5D6DB", chipBorder: "#B4B5B9", chipText: "#3760BF", barTrack: "#C4C8DA", statusDot: "#587539", fontFamily: SYSTEM_FONT },
+        dark: { bg: "#1A1B26", surface: "#24283B", border: "#414868", text: "#C0CAF5", textMuted: "#A9B1D6", textSubtle: "#737AA2", accent: "#7AA2F7", accentSoft: "#283457", chipBg: "#24283B", chipBorder: "#414868", chipText: "#C0CAF5", barTrack: "#292E42", statusDot: "#9ECE6A", fontFamily: SYSTEM_FONT }
+      },
+      catppuccin: {
+        light: { bg: "#EFF1F5", surface: "#E6E9EF", border: "#CCD0DA", text: "#4C4F69", textMuted: "#5C5F77", textSubtle: "#6C6F85", accent: "#8839EF", accentSoft: "#E6D8FA", chipBg: "#E6E9EF", chipBorder: "#CCD0DA", chipText: "#4C4F69", barTrack: "#DCE0E8", statusDot: "#40A02B", fontFamily: SYSTEM_FONT },
+        dark: { bg: "#1E1E2E", surface: "#24273A", border: "#45475A", text: "#CDD6F4", textMuted: "#BAC2DE", textSubtle: "#A6ADC8", accent: "#CBA6F7", accentSoft: "#332949", chipBg: "#24273A", chipBorder: "#45475A", chipText: "#CDD6F4", barTrack: "#313244", statusDot: "#A6E3A1", fontFamily: SYSTEM_FONT }
+      },
+      terminal: {
+        light: { bg: "#FAF9F6", surface: "#F2F0EB", border: "#D4CFC4", text: "#18181B", textMuted: "#52525B", textSubtle: "#71717A", accent: "#15803D", accentSoft: "#DCFCE7", chipBg: "#F2F0EB", chipBorder: "#D4CFC4", chipText: "#18181B", barTrack: "#E8E5DD", statusDot: "#16A34A", fontFamily: MONO_FONT },
+        dark: { bg: "#090D0B", surface: "#111815", border: "#25352C", text: "#E2F2E8", textMuted: "#95B3A0", textSubtle: "#688573", accent: "#34D399", accentSoft: "#0F2E22", chipBg: "#111815", chipBorder: "#25352C", chipText: "#E2F2E8", barTrack: "#18221D", statusDot: "#34D399", fontFamily: MONO_FONT }
+      }
+    };
+
+    let previewMode = "dark";
+    let config = {
+      $schema: "./config.schema.json",
+      repository: { owner: "Jamkris", name: "Github-Profile-Studio", branch: "main" },
+      profile: {
+        username: "Jamkris",
+        displayName: "SeungHyun Lee",
+        role: "Software Engineer",
+        bio: "Nothing Changes If You Don't Try. Building developer tools, web experiences, and open-source workflows.",
+        location: "Seoul, South Korea",
+        status: "Building Github-Profile-Studio"
+      },
+      theme: { preset: "minimal", accentColor: "#2F81F7", borderRadius: 12 },
+      links: [{ label: "GitHub", url: "https://github.com/Jamkris" }],
+      activity: {
+        enabled: true,
+        sync: true,
+        days: 30,
+        title: "Activity & Overview",
+        period: "Last 30 Days",
+        stats: { commits: 128, pullRequests: 19, issues: 14, streakDays: 21 },
+        languages: [
+          { name: "TypeScript", percent: 48, color: "#3178C6" },
+          { name: "JavaScript", percent: 22, color: "#F1E05A" },
+          { name: "Python", percent: 18, color: "#3572A5" },
+          { name: "Shell", percent: 12, color: "#89E051" }
+        ],
+        highlights: [
+          "Most active window: Evening (KST)",
+          "Primary focus: Open-source developer tooling"
+        ]
+      },
+      techStack: [
+        { category: "Languages", items: ["TypeScript", "JavaScript", "Python", "Shell"] },
+        { category: "Frameworks & Runtime", items: ["React", "Next.js", "Node.js", "Tailwind CSS"] },
+        { category: "Tools & Infra", items: ["GitHub Actions", "Docker", "Yarn", "Git"] }
+      ],
+      projects: [
+        { name: "everything-gemini-code", description: "A harness engineering toolkit for Gemini CLI & Antigravity workflows.", language: "TypeScript", languageColor: "#3178C6", stars: 0, url: "https://github.com/Jamkris/everything-gemini-code" },
+        { name: "Github-Gist-Status", description: "Automated GitHub activity & overview status generator.", language: "TypeScript", languageColor: "#3178C6", stars: 0, url: "https://github.com/Jamkris/Github-Gist-Status" }
+      ],
+      layout: { width: 840, order: ["header", "activity", "stack", "projects"] }
+    };
+
+    const esc = (s) => String(s ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
+    const estWidth = (text, size, bold = false) => {
+      let w = 0;
+      for (const ch of String(text ?? "")) {
+        const c = ch.codePointAt(0) || 0;
+        if ((c >= 0x1100 && c <= 0x11ff) || (c >= 0x3000 && c <= 0x9fff) || (c >= 0xac00 && c <= 0xd7af)) w += size * 0.96;
+        else if (" ilI.,".includes(ch)) w += size * 0.34;
+        else if ("WM@%".includes(ch)) w += size * 0.84;
+        else w += size * 0.56;
+      }
+      return Math.ceil(w * (bold ? 1.06 : 1));
+    };
+    const wrap = (text, maxW, size, maxLines = 3) => {
+      const words = String(text ?? "").trim().split(/\s+/).filter(Boolean);
+      const lines = [];
+      let cur = "";
+      for (const word of words) {
+        const next = cur ? `${cur} ${word}` : word;
+        if (estWidth(next, size) <= maxW) cur = next;
+        else {
+          if (cur) lines.push(cur);
+          cur = word;
+          if (lines.length === maxLines - 1) break;
+        }
+      }
+      if (cur && lines.length < maxLines) lines.push(cur);
+      return lines;
+    };
+    const frame = (w, h, title, t, r, body) =>
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}"><rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="${r}" fill="${t.bg}" stroke="${t.border}" stroke-width="1" /><g font-family="${esc(t.fontFamily)}">${body}</g></svg>`;
+
+    function renderHeader(cfg, t, r) {
+      const w = cfg.layout.width || 840, px = 28, iw = w - px * 2, p = cfg.profile;
+      const el = [
+        `<clipPath id="hc"><rect x="1" y="1" width="${w - 2}" height="10" rx="${Math.max(r - 1, 0)}" /></clipPath>`,
+        `<rect x="1" y="1" width="${w - 2}" height="4" fill="${t.accent}" clip-path="url(#hc)" />`
+      ];
+      let y = 44;
+      el.push(`<text x="${px}" y="${y}" font-size="24" font-weight="700" fill="${t.text}">${esc(p.displayName)}</text>`);
+      el.push(`<text x="${px + estWidth(p.displayName, 24, true) + 12}" y="${y}" font-size="14" font-weight="500" fill="${t.textMuted}">@${esc(p.username)}</text>`);
+      if (p.role) {
+        const pw = estWidth(p.role, 12, true) + 24, rx = w - px - pw, ry = y - 19;
+        el.push(`<rect x="${rx}" y="${ry}" width="${pw}" height="26" rx="13" fill="${t.accentSoft}" />`);
+        el.push(`<text x="${rx + pw / 2}" y="${ry + 17}" text-anchor="middle" font-size="12" font-weight="600" fill="${t.accent}">${esc(p.role)}</text>`);
+      }
+      if (p.bio) {
+        y += 26;
+        for (const line of wrap(p.bio, iw, 14, 3)) {
+          el.push(`<text x="${px}" y="${y}" font-size="14" fill="${t.textMuted}">${esc(line)}</text>`);
+          y += 21;
+        }
+      } else y += 16;
+      if (p.status || p.location) {
+        y += 8;
+        el.push(`<line x1="${px}" y1="${y}" x2="${w - px}" y2="${y}" stroke="${t.border}" />`);
+        y += 24;
+        let mx = px;
+        if (p.status) {
+          el.push(`<circle cx="${mx + 4}" cy="${y - 4}" r="4" fill="${t.statusDot}" />`);
+          el.push(`<text x="${mx + 15}" y="${y}" font-size="12.5" font-weight="500" fill="${t.text}">${esc(p.status)}</text>`);
+          mx += 15 + estWidth(p.status, 12.5, true) + 22;
+        }
+        if (p.location) el.push(`<text x="${mx}" y="${y}" font-size="12.5" fill="${t.textSubtle}">${esc(p.location)}</text>`);
+        y += 22;
+      } else y += 12;
+      return frame(w, y, p.displayName, t, r, el.join(""));
+    }
+
+    function renderActivity(cfg, t, r) {
+      const w = cfg.layout.width || 840, px = 28, iw = w - px * 2, a = cfg.activity;
+      const el = [];
+      let y = 38;
+      el.push(`<text x="${px}" y="${y}" font-size="15" font-weight="700" fill="${t.text}">${esc(a.title)}</text>`);
+      el.push(`<text x="${w - px}" y="${y}" text-anchor="end" font-size="12" font-weight="500" fill="${t.textSubtle}">${esc(a.period)}</text>`);
+      y += 16;
+      const items = [
+        ["Commits", String(a.stats.commits)],
+        ["Pull Requests", String(a.stats.pullRequests)],
+        ["Issues", String(a.stats.issues)],
+        ["Current Streak", `${a.stats.streakDays}d`]
+      ];
+      const gap = 12, tw = Math.floor((iw - gap * 3) / 4), tr = Math.min(r, 8);
+      items.forEach(([label, val], i) => {
+        const x = px + i * (tw + gap);
+        el.push(`<rect x="${x}" y="${y}" width="${tw}" height="64" rx="${tr}" fill="${t.surface}" stroke="${t.border}" />`);
+        el.push(`<text x="${x + 14}" y="${y + 28}" font-size="20" font-weight="700" fill="${t.text}">${esc(val)}</text>`);
+        el.push(`<text x="${x + 14}" y="${y + 48}" font-size="11.5" font-weight="500" fill="${t.textMuted}">${esc(label)}</text>`);
+      });
+      y += 86;
+      if (a.languages?.length) {
+        const total = a.languages.reduce((s, l) => s + l.percent, 0) || 100;
+        el.push(`<text x="${px}" y="${y}" font-size="12" font-weight="600" fill="${t.textMuted}">Top Languages</text>`);
+        y += 10;
+        el.push(`<clipPath id="lb"><rect x="${px}" y="${y}" width="${iw}" height="10" rx="5" /></clipPath>`);
+        el.push(`<rect x="${px}" y="${y}" width="${iw}" height="10" rx="5" fill="${t.barTrack}" />`);
+        let bx = px;
+        a.languages.forEach((l, i) => {
+          const sw = i === a.languages.length - 1 ? px + iw - bx : Math.max(4, Math.round((l.percent / total) * iw));
+          el.push(`<rect x="${bx}" y="${y}" width="${sw}" height="10" fill="${l.color}" clip-path="url(#lb)" />`);
+          bx += sw;
+        });
+        y += 28;
+        let lx = px;
+        for (const l of a.languages) {
+          const itemW = 14 + estWidth(`${l.name} ${l.percent}%`, 12) + 18;
+          if (lx + itemW > w - px && lx > px) { lx = px; y += 20; }
+          el.push(`<circle cx="${lx + 4}" cy="${y - 4}" r="4" fill="${l.color}" />`);
+          el.push(`<text x="${lx + 14}" y="${y}" font-size="12" font-weight="500" fill="${t.text}">${esc(l.name)}</text>`);
+          el.push(`<text x="${lx + 14 + estWidth(l.name, 12, true) + 5}" y="${y}" font-size="12" fill="${t.textSubtle}">${l.percent}%</text>`);
+          lx += itemW;
+        }
+        y += 18;
+      }
+      return frame(w, y + 8, a.title, t, r, el.join(""));
+    }
+
+    function renderStack(cfg, t, r) {
+      const w = cfg.layout.width || 840, px = 28, maxX = w - px;
+      const el = [];
+      let y = 38;
+      el.push(`<text x="${px}" y="${y}" font-size="15" font-weight="700" fill="${t.text}">Tech Stack</text>`);
+      y += 24;
+      for (const g of cfg.techStack || []) {
+        el.push(`<text x="${px}" y="${y}" font-size="12" font-weight="600" fill="${t.textSubtle}">${esc(g.category)}</text>`);
+        y += 10;
+        let cx = px;
+        for (const item of g.items || []) {
+          const cw = estWidth(item, 12.5, true) + 24;
+          if (cx + cw > maxX && cx > px) { cx = px; y += 36; }
+          el.push(`<rect x="${cx}" y="${y}" width="${cw}" height="28" rx="6" fill="${t.chipBg}" stroke="${t.chipBorder}" />`);
+          el.push(`<text x="${cx + cw / 2}" y="${y + 18}" text-anchor="middle" font-size="12.5" font-weight="500" fill="${t.chipText}">${esc(item)}</text>`);
+          cx += cw + 8;
+        }
+        y += 50;
+      }
+      return frame(w, Math.max(y + 4, 96), "Tech Stack", t, r, el.join(""));
+    }
+
+    function renderProjects(cfg, t, r) {
+      const w = cfg.layout.width || 840, px = 28, iw = w - px * 2, gap = 14, cw = Math.floor((iw - gap) / 2), ch = 112, cr = Math.min(r, 8);
+      const el = [];
+      let y = 38;
+      el.push(`<text x="${px}" y="${y}" font-size="15" font-weight="700" fill="${t.text}">Featured Projects</text>`);
+      y += 16;
+      (cfg.projects || []).forEach((p, i) => {
+        const x = px + (i % 2) * (cw + gap), py = y + Math.floor(i / 2) * (ch + gap);
+        el.push(`<rect x="${x}" y="${py}" width="${cw}" height="${ch}" rx="${cr}" fill="${t.surface}" stroke="${t.border}" />`);
+        el.push(`<text x="${x + 16}" y="${py + 26}" font-size="14" font-weight="700" fill="${t.accent}">${esc(p.name)}</text>`);
+        wrap(p.description, cw - 32, 12.5, 2).forEach((line, li) => {
+          el.push(`<text x="${x + 16}" y="${py + 48 + li * 18}" font-size="12.5" fill="${t.textMuted}">${esc(line)}</text>`);
+        });
+        if (p.language) {
+          el.push(`<circle cx="${x + 20}" cy="${py + ch - 20}" r="4" fill="${p.languageColor || t.accent}" />`);
+          el.push(`<text x="${x + 30}" y="${py + ch - 16}" font-size="11.5" font-weight="500" fill="${t.textSubtle}">${esc(p.language)}</text>`);
+        }
+      });
+      const rows = Math.ceil((cfg.projects || []).length / 2);
+      return frame(w, y + rows * ch + Math.max(0, rows - 1) * gap + 24, "Featured Projects", t, r, el.join(""));
+    }
+
+    function buildSnippet(cfg) {
+      const base = `https://raw.githubusercontent.com/${cfg.repository.owner}/${cfg.repository.name}/${cfg.repository.branch || "main"}/dist`;
+      const sections = ["header", ...(cfg.activity.enabled ? ["activity"] : []), ...(cfg.techStack.length ? ["stack"] : []), ...(cfg.projects.length ? ["projects"] : [])];
+      return sections.map((s) => `<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="${base}/${s}-dark.svg" />\n  <source media="(prefers-color-scheme: light)" srcset="${base}/${s}-light.svg" />\n  <img alt="${s}" src="${base}/${s}-light.svg" width="100%" />\n</picture>`).join("\n\n");
+    }
+
+    function syncFormFromConfig() {
+      document.getElementById("repo-owner").value = config.repository.owner;
+      document.getElementById("repo-name").value = config.repository.name;
+      document.getElementById("profile-name").value = config.profile.displayName;
+      document.getElementById("profile-username").value = config.profile.username;
+      document.getElementById("profile-role").value = config.profile.role || "";
+      document.getElementById("profile-bio").value = config.profile.bio || "";
+      document.getElementById("profile-status").value = config.profile.status || "";
+      document.getElementById("profile-location").value = config.profile.location || "";
+      document.getElementById("theme-preset").value = config.theme.preset;
+      document.getElementById("theme-radius").value = config.theme.borderRadius;
+      document.getElementById("theme-accent").value = config.theme.accentColor || "";
+      document.getElementById("activity-enabled").checked = config.activity.enabled;
+      document.getElementById("stat-commits").value = config.activity.stats.commits;
+      document.getElementById("stat-prs").value = config.activity.stats.pullRequests;
+      document.getElementById("stat-issues").value = config.activity.stats.issues;
+      document.getElementById("stat-streak").value = config.activity.stats.streakDays;
+      document.getElementById("stack-json").value = JSON.stringify(config.techStack, null, 2);
+      document.getElementById("projects-json").value = JSON.stringify(config.projects, null, 2);
+    }
+
+    function render() {
+      const preset = THEMES[config.theme.preset] ? config.theme.preset : "minimal";
+      const baseTheme = THEMES[preset][previewMode];
+      const theme = {
+        ...baseTheme,
+        accent: /^#[0-9A-Fa-f]{6}$/.test(config.theme.accentColor || "") ? config.theme.accentColor : baseTheme.accent
+      };
+      const r = Number(config.theme.borderRadius ?? 12);
+
+      const pane = document.getElementById("preview-pane");
+      pane.className = `preview-pane ${previewMode}-canvas`;
+      document.getElementById("mode-toggle-btn").textContent = previewMode === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
+
+      const pills = document.getElementById("preset-pills");
+      pills.innerHTML = Object.keys(THEMES).map((p) => `<button class="pill-btn ${p === preset ? "active" : ""}" data-preset="${p}">${p}</button>`).join("");
+      pills.querySelectorAll("button").forEach((b) => {
+        b.addEventListener("click", () => {
+          config.theme.preset = b.dataset.preset;
+          config.theme.accentColor = "";
+          syncFormFromConfig();
+          render();
+        });
+      });
+
+      const cards = [renderHeader(config, theme, r)];
+      if (config.activity.enabled) cards.push(renderActivity(config, theme, r));
+      if (config.techStack.length) cards.push(renderStack(config, theme, r));
+      if (config.projects.length) cards.push(renderProjects(config, theme, r));
+
+      document.getElementById("cards-stack").innerHTML = cards.join("");
+      document.getElementById("snippet-preview").textContent = buildSnippet(config);
+    }
+
+    function bindInput(id, setter) {
+      document.getElementById(id).addEventListener("input", (e) => {
+        setter(e.target);
+        render();
+      });
+    }
+
+    bindInput("repo-owner", (el) => { config.repository.owner = el.value; });
+    bindInput("repo-name", (el) => { config.repository.name = el.value; });
+    bindInput("profile-name", (el) => { config.profile.displayName = el.value; });
+    bindInput("profile-username", (el) => { config.profile.username = el.value; });
+    bindInput("profile-role", (el) => { config.profile.role = el.value; });
+    bindInput("profile-bio", (el) => { config.profile.bio = el.value; });
+    bindInput("profile-status", (el) => { config.profile.status = el.value; });
+    bindInput("profile-location", (el) => { config.profile.location = el.value; });
+    bindInput("theme-preset", (el) => { config.theme.preset = el.value; });
+    bindInput("theme-radius", (el) => { config.theme.borderRadius = Number(el.value || 0); });
+    bindInput("theme-accent", (el) => { config.theme.accentColor = el.value.trim() || undefined; });
+    document.getElementById("activity-enabled").addEventListener("change", (e) => { config.activity.enabled = e.target.checked; render(); });
+    bindInput("stat-commits", (el) => { config.activity.stats.commits = Number(el.value || 0); });
+    bindInput("stat-prs", (el) => { config.activity.stats.pullRequests = Number(el.value || 0); });
+    bindInput("stat-issues", (el) => { config.activity.stats.issues = Number(el.value || 0); });
+    bindInput("stat-streak", (el) => { config.activity.stats.streakDays = Number(el.value || 0); });
+    bindInput("stack-json", (el) => { try { config.techStack = JSON.parse(el.value); } catch {} });
+    bindInput("projects-json", (el) => { try { config.projects = JSON.parse(el.value); } catch {} });
+
+    document.getElementById("mode-toggle-btn").addEventListener("click", () => {
+      previewMode = previewMode === "dark" ? "light" : "dark";
+      render();
+    });
+    document.getElementById("copy-config-btn").addEventListener("click", async (e) => {
+      await navigator.clipboard.writeText(JSON.stringify(config, null, 2));
+      e.target.textContent = "Copied!";
+      setTimeout(() => { e.target.textContent = "Copy config.json"; }, 1400);
+    });
+    document.getElementById("download-config-btn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(config, null, 2) + "\n"], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "config.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+    document.getElementById("copy-snippet-btn").addEventListener("click", async (e) => {
+      await navigator.clipboard.writeText(buildSnippet(config));
+      e.target.textContent = "Copied!";
+      setTimeout(() => { e.target.textContent = "Copy Snippet"; }, 1400);
+    });
+    document.getElementById("import-file").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        config = { ...config, ...JSON.parse(await file.text()) };
+        syncFormFromConfig();
+        render();
+      } catch {
+        alert("Invalid JSON file.");
+      }
+    });
+
+    syncFormFromConfig();
+    render();
+  </script>
+</body>
+</html>
