@@ -129,12 +129,25 @@
 			"url": "https://github.com/Jamkris/gemini-cli-ko"
 		},
 		{
-			"name": "Github-Gist-Status",
-			"description": "A profile widget that keeps your pinned Gists alive.",
-			"language": "TypeScript",
+			"name": "Chaellimi",
+			"description": "오늘의 결심, 내일의 변화. 꾸준함과 성장을 디자인하는 스마트 챌린지 솔루션",
 			"stars": 10,
 			"forks": 0,
-			"url": "https://github.com/Jamkris/Github-Gist-Status"
+			"url": "https://github.com/Chaellimi/Chaellimi_Web"
+		},
+		{
+			"name": "Carrier",
+			"description": "오늘의 작은 계획이 내일의 큰 꿈으로",
+			"stars": 10,
+			"forks": 0,
+			"url": "https://github.com/Jing5s/Carrier_Web"
+		},
+		{
+			"name": "HARP",
+			"description": "How are you planning? Customized travel planning solutions",
+			"stars": 10,
+			"forks": 0,
+			"url": "https://github.com/HASH-SQUAD/Harp_Web"
 		}
 	],
 	"layout": {
