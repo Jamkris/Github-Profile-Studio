@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="169" viewBox="0 0 840 169" role="img" aria-label="Activity">
+<svg xmlns="http://www.w3.org/2000/svg" width="547" height="169" viewBox="0 0 547 169" role="img" aria-label="Activity">
   <title>Activity</title>
-  <rect x="0" y="0" width="840" height="169" rx="12" fill="#0D1117" />
+  <rect x="0" y="0" width="547" height="169" rx="12" fill="#0D1117" />
   <g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
   <line x1="6" y1="14" x2="6" y2="128" stroke="#30363D" stroke-width="1.5" />
   <circle cx="6" cy="14" r="5.5" fill="#12263F" />

@@ -56,21 +56,34 @@ describe("Profile config & theme rendering", () => {
       const config = await loadConfig(CONFIG_PATH);
       const bundle = renderProfileBundle(config, preset);
 
-      // 5 single sections * 2 modes + 3 individual project cards * 2 modes + README-SNIPPET.md = 17
-      assert.equal(bundle.files.length, 17);
+      // 6 single/split cards * 2 modes + 3 individual project cards * 2 modes + README-SNIPPET.md = 19
+      assert.equal(bundle.files.length, 19);
       for (const file of bundle.files) {
         if (file.filename.endsWith(".svg")) {
           assert.ok(file.content.startsWith("<svg "));
           assert.ok(file.content.trimEnd().endsWith("</svg>"));
         }
       }
-      const activityDark = bundle.files.find(
-        (f) => f.filename === "activity-dark.svg"
+
+      const commitsDark = bundle.files.find(
+        (f) => f.filename === "activity-commits-dark.svg"
       );
-      assert.ok(activityDark?.content.includes("Morning"));
-      assert.ok(activityDark?.content.includes("Daytime"));
-      assert.ok(activityDark?.content.includes("Total Stars"));
-      assert.ok(activityDark?.content.includes("Total Commits"));
+      assert.ok(commitsDark?.content.includes("Morning"));
+      assert.ok(commitsDark?.content.includes("Daytime"));
+
+      const overviewDark = bundle.files.find(
+        (f) => f.filename === "activity-overview-dark.svg"
+      );
+      assert.ok(overviewDark?.content.includes("Total Stars"));
+      assert.ok(overviewDark?.content.includes("Total Commits"));
+
+      const introduceDark = bundle.files.find(
+        (f) => f.filename === "introduce-dark.svg"
+      );
+      const introWidthMatch = introduceDark?.content.match(/width="(\d+)"/);
+      assert.ok(
+        introWidthMatch && Number(introWidthMatch[1]) < config.layout.width
+      );
 
       const timelineDark = bundle.files.find(
         (f) => f.filename === "timeline-dark.svg"
@@ -87,6 +100,8 @@ describe("Profile config & theme rendering", () => {
 
       assert.ok(bundle.snippet.includes("introduce-dark.svg"));
       assert.ok(bundle.snippet.includes("timeline-dark.svg"));
+      assert.ok(bundle.snippet.includes("activity-commits-dark.svg"));
+      assert.ok(bundle.snippet.includes("activity-overview-dark.svg"));
       assert.ok(
         bundle.snippet.includes("dist/project/everything-gemini-code-dark.svg")
       );

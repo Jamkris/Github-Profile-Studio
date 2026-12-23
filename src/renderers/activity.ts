@@ -1,75 +1,51 @@
 import type { ProfileConfig } from "../schema.js";
 import type { ThemeTokens } from "../themes/types.js";
-import { escapeXml, renderSvgFrame } from "../utils/svg.js";
+import { escapeXml } from "../utils/svg.js";
 
 const MONO_FONT =
   "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace";
 
-function renderWindowHeader(
-  id: string,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
+const WIN_HEADER_H = 34;
+const WIN_BODY_PAD_Y = 16;
+const WIN_H = 196;
+
+function renderMacWindowSvg(
+  width: number,
   title: string,
-  theme: ThemeTokens
+  theme: ThemeTokens,
+  clipId: string,
+  body: string
 ): string {
-  const cy = y + h / 2;
+  const cy = WIN_HEADER_H / 2;
   return [
-    `  <clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" /></clipPath>`,
-    `  <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${theme.surface}" clip-path="url(#${id})" />`,
-    `  <rect x="${x}" y="${y + h / 2}" width="${w}" height="${h / 2}" fill="${theme.surface}" />`,
-    `  <line x1="${x}" y1="${y + h}" x2="${x + w}" y2="${y + h}" stroke="${theme.border}" stroke-width="1" />`,
-    `  <circle cx="${x + 18}" cy="${cy}" r="5.5" fill="#FF5F57" />`,
-    `  <circle cx="${x + 36}" cy="${cy}" r="5.5" fill="#FEBC2E" />`,
-    `  <circle cx="${x + 54}" cy="${cy}" r="5.5" fill="#28C840" />`,
-    `  <text x="${x + w / 2}" y="${cy + 4.5}" text-anchor="middle" font-family="${escapeXml(MONO_FONT)}" font-size="12" fill="${theme.textMuted}">${escapeXml(title)}</text>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${WIN_H}" viewBox="0 0 ${width} ${WIN_H}" role="img" aria-label="${escapeXml(title)}">`,
+    `  <title>${escapeXml(title)}</title>`,
+    `  <rect x="0.5" y="0.5" width="${width - 1}" height="${WIN_H - 1}" rx="8" fill="${theme.bg}" stroke="${theme.border}" stroke-width="1" />`,
+    `  <clipPath id="${clipId}"><rect x="1" y="1" width="${width - 2}" height="${WIN_HEADER_H}" rx="7" /></clipPath>`,
+    `  <rect x="1" y="1" width="${width - 2}" height="${WIN_HEADER_H}" fill="${theme.surface}" clip-path="url(#${clipId})" />`,
+    `  <rect x="1" y="${WIN_HEADER_H / 2}" width="${width - 2}" height="${WIN_HEADER_H / 2}" fill="${theme.surface}" />`,
+    `  <line x1="1" y1="${WIN_HEADER_H}" x2="${width - 1}" y2="${WIN_HEADER_H}" stroke="${theme.border}" stroke-width="1" />`,
+    `  <circle cx="18" cy="${cy}" r="5.5" fill="#FF5F57" />`,
+    `  <circle cx="36" cy="${cy}" r="5.5" fill="#FEBC2E" />`,
+    `  <circle cx="54" cy="${cy}" r="5.5" fill="#28C840" />`,
+    `  <text x="${width / 2}" y="${cy + 4.5}" text-anchor="middle" font-family="${escapeXml(MONO_FONT)}" font-size="12" fill="${theme.textMuted}">${escapeXml(title)}</text>`,
+    body,
+    `</svg>`,
+    "",
   ].join("\n");
 }
 
-export function renderActivityCard(
+export function renderCommitActivityCard(
   config: ProfileConfig,
-  theme: ThemeTokens
+  theme: ThemeTokens,
+  cardWidth = 412
 ): string {
-  const width = config.layout.width;
-  const bordered = config.theme.bordered;
-  const padX = bordered ? 20 : 1;
-  const padY = bordered ? 20 : 1;
-  const innerWidth = width - padX * 2;
-  const { title, activityTitle, overviewTitle, allCommits, timeOfDay, overview } =
-    config.activity;
+  const { activityTitle, timeOfDay } = config.activity;
   const displayName = config.profile.displayName || config.profile.username;
+  const title = activityTitle ?? `${displayName}'s Commit Activity`;
 
-  const leftTitle = activityTitle ?? `${displayName}'s Commit Activity`;
-  const rightTitle = overviewTitle ?? `${displayName}'s GitHub Overview`;
-
-  const gap = 14;
-  const winW = Math.floor((innerWidth - gap) / 2);
-  const winTop = padY;
-  const winHeaderH = 34;
-  const winBodyPadY = 16;
-  const winH = 196;
-  const bodyTop = winTop + winHeaderH + winBodyPadY;
-  const bodyH = winH - winHeaderH - winBodyPadY * 2;
-
-  const leftX = padX;
-  const rightX = padX + winW + gap;
-
-  const elements: string[] = [];
-
-  // Left macOS window: Commit Activity
-  elements.push(
-    `  <rect x="${leftX}" y="${winTop}" width="${winW}" height="${winH}" rx="8" fill="${theme.bg}" stroke="${theme.border}" stroke-width="1" />`,
-    renderWindowHeader(
-      "win-activity-head",
-      leftX,
-      winTop,
-      winW,
-      winHeaderH,
-      leftTitle,
-      theme
-    )
-  );
+  const bodyTop = WIN_HEADER_H + WIN_BODY_PAD_Y;
+  const bodyH = WIN_H - WIN_HEADER_H - WIN_BODY_PAD_Y * 2;
 
   const timeRows = [
     { emoji: "🌞", label: "Morning", count: timeOfDay.morning },
@@ -79,9 +55,11 @@ export function renderActivityCard(
   ];
   const totalTimeCommits = timeRows.reduce((sum, r) => sum + r.count, 0) || 1;
 
-  const barStartX = leftX + 190;
-  const pctRightX = leftX + winW - 14;
+  const barStartX = 192;
+  const pctRightX = cardWidth - 16;
   const barW = Math.max(60, pctRightX - 54 - barStartX);
+
+  const elements: string[] = [];
 
   timeRows.forEach((row, idx) => {
     const pct = (row.count / totalTimeCommits) * 100;
@@ -92,7 +70,7 @@ export function renderActivityCard(
       row.count > 0 ? Math.max(6, Math.min(barW, (barW * pct) / 100)) : 0;
 
     elements.push(
-      `  <text x="${leftX + 14}" y="${textY}" font-family="${escapeXml(MONO_FONT)}" font-size="11.5" fill="${theme.text}">${escapeXml(`${row.emoji} ${row.label}`)}</text>`,
+      `  <text x="16" y="${textY}" font-family="${escapeXml(MONO_FONT)}" font-size="11.5" fill="${theme.text}">${escapeXml(`${row.emoji} ${row.label}`)}</text>`,
       `  <text x="${barStartX - 10}" y="${textY}" text-anchor="end" font-family="${escapeXml(MONO_FONT)}" font-size="11" fill="${theme.textMuted}">${escapeXml(`${row.count.toLocaleString()} commits`)}</text>`,
       `  <rect x="${barStartX}" y="${barY}" width="${barW}" height="9" rx="4.5" fill="${theme.barTrack}" />`,
       fillW > 0
@@ -102,19 +80,26 @@ export function renderActivityCard(
     );
   });
 
-  // Right macOS window: GitHub Overview
-  elements.push(
-    `  <rect x="${rightX}" y="${winTop}" width="${winW}" height="${winH}" rx="8" fill="${theme.bg}" stroke="${theme.border}" stroke-width="1" />`,
-    renderWindowHeader(
-      "win-overview-head",
-      rightX,
-      winTop,
-      winW,
-      winHeaderH,
-      rightTitle,
-      theme
-    )
+  return renderMacWindowSvg(
+    cardWidth,
+    title,
+    theme,
+    "win-activity-head",
+    elements.filter(Boolean).join("\n")
   );
+}
+
+export function renderOverviewCard(
+  config: ProfileConfig,
+  theme: ThemeTokens,
+  cardWidth = 412
+): string {
+  const { overviewTitle, allCommits, overview } = config.activity;
+  const displayName = config.profile.displayName || config.profile.username;
+  const title = overviewTitle ?? `${displayName}'s GitHub Overview`;
+
+  const bodyTop = WIN_HEADER_H + WIN_BODY_PAD_Y;
+  const bodyH = WIN_H - WIN_HEADER_H - WIN_BODY_PAD_Y * 2;
 
   const overviewRows = [
     { emoji: "⭐", label: "Total Stars", value: overview.totalStars },
@@ -128,24 +113,21 @@ export function renderActivityCard(
     { emoji: "📦", label: "Contributed to", value: overview.contributedTo },
   ];
 
+  const elements: string[] = [];
   overviewRows.forEach((row, idx) => {
     const centerY = bodyTop + ((idx + 0.5) * bodyH) / overviewRows.length;
     const textY = centerY + 4;
-
     elements.push(
-      `  <text x="${rightX + 16}" y="${textY}" font-family="${escapeXml(MONO_FONT)}" font-size="12" fill="${theme.text}">${escapeXml(`${row.emoji}  ${row.label}`)}</text>`,
-      `  <text x="${rightX + winW - 18}" y="${textY}" text-anchor="end" font-family="${escapeXml(MONO_FONT)}" font-size="12" font-weight="600" fill="${theme.statusDot}">${escapeXml(row.value.toLocaleString())}</text>`
+      `  <text x="18" y="${textY}" font-family="${escapeXml(MONO_FONT)}" font-size="12" fill="${theme.text}">${escapeXml(`${row.emoji}  ${row.label}`)}</text>`,
+      `  <text x="${cardWidth - 18}" y="${textY}" text-anchor="end" font-family="${escapeXml(MONO_FONT)}" font-size="12" font-weight="600" fill="${theme.statusDot}">${escapeXml(row.value.toLocaleString())}</text>`
     );
   });
 
-  const height = winTop + winH + padY;
-
-  return renderSvgFrame({
-    width,
-    height,
+  return renderMacWindowSvg(
+    cardWidth,
     title,
     theme,
-    body: elements.filter(Boolean).join("\n"),
-    bordered,
-  });
+    "win-overview-head",
+    elements.join("\n")
+  );
 }

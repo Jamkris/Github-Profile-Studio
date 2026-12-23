@@ -11,7 +11,10 @@ import { enrichConfigWithGitHub } from "./github/client.js";
 import { renderHeaderCard } from "./renderers/header.js";
 import { renderIntroduceCard } from "./renderers/introduce.js";
 import { renderTimelineCard } from "./renderers/timeline.js";
-import { renderActivityCard } from "./renderers/activity.js";
+import {
+  renderCommitActivityCard,
+  renderOverviewCard,
+} from "./renderers/activity.js";
 import { renderStackCard } from "./renderers/stack.js";
 import { renderProjectCard, toProjectSlug } from "./renderers/projects.js";
 import { renderReadmeSnippet } from "./renderers/readme.js";
@@ -34,7 +37,7 @@ export function renderProfileBundle(
   const themes = resolveThemes(config.theme, presetOverride);
   const renderedSections = new Set<SectionKey>();
   const files: GeneratedFile[] = [];
-  const projectCardWidth = Math.floor((config.layout.width - 14) / 2);
+  const halfCardWidth = Math.floor((config.layout.width - 14) / 2);
 
   for (const mode of ["light", "dark"] as const) {
     const theme = themes[mode];
@@ -62,10 +65,16 @@ export function renderProfileBundle(
     }
 
     if (config.activity.enabled) {
-      files.push({
-        filename: `activity-${mode}.svg`,
-        content: renderActivityCard(config, theme),
-      });
+      files.push(
+        {
+          filename: `activity-commits-${mode}.svg`,
+          content: renderCommitActivityCard(config, theme, halfCardWidth),
+        },
+        {
+          filename: `activity-overview-${mode}.svg`,
+          content: renderOverviewCard(config, theme, halfCardWidth),
+        }
+      );
       renderedSections.add("activity");
     }
 
@@ -82,7 +91,7 @@ export function renderProfileBundle(
         const slug = toProjectSlug(project.name, idx);
         files.push({
           filename: `project/${slug}-${mode}.svg`,
-          content: renderProjectCard(project, theme, projectCardWidth),
+          content: renderProjectCard(project, theme, halfCardWidth),
         });
       });
       renderedSections.add("projects");
@@ -136,9 +145,11 @@ export async function buildProfile(
 
   const bundle = renderProfileBundle(config);
 
-  // Clean old combined projects SVGs and refresh dist/project/
+  // Clean old combined SVGs and refresh dist/project/
   await mkdir(distDir, { recursive: true });
   await Promise.all([
+    rm(path.join(distDir, "activity-light.svg"), { force: true }),
+    rm(path.join(distDir, "activity-dark.svg"), { force: true }),
     rm(path.join(distDir, "projects-light.svg"), { force: true }),
     rm(path.join(distDir, "projects-dark.svg"), { force: true }),
     rm(projectDistDir, { recursive: true, force: true }),

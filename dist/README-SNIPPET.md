@@ -5,32 +5,39 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/header-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/header-light.svg" />
-  <img alt="SeungHyun Profile Header" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/header-light.svg" width="100%" />
+  <img alt="SeungHyun Profile Header" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/header-light.svg" />
 </picture>
 </a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/introduce-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/introduce-light.svg" />
-  <img alt="Introduce" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/introduce-light.svg" width="100%" />
+  <img alt="Introduce" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/introduce-light.svg" />
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/timeline-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/timeline-light.svg" />
-  <img alt="Activity" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/timeline-light.svg" width="100%" />
+  <img alt="Activity" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/timeline-light.svg" />
 </picture>
 
+<p>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/activity-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/activity-light.svg" />
-  <img alt="Activity & Overview" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/activity-light.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/activity-commits-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/activity-commits-light.svg" />
+  <img alt="SeungHyun Commit Activity" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/activity-commits-light.svg" width="413" />
 </picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/activity-overview-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/activity-overview-light.svg" />
+  <img alt="SeungHyun GitHub Overview" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/activity-overview-light.svg" width="413" />
+</picture>
+</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/stack-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/stack-light.svg" />
-  <img alt="Tech Stack" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/stack-light.svg" width="100%" />
+  <img alt="Tech Stack" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/stack-light.svg" />
 </picture>
 
 ### Featured Projects
@@ -40,14 +47,14 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/everything-gemini-code-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/everything-gemini-code-light.svg" />
-  <img alt="everything-gemini-code" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/everything-gemini-code-light.svg" width="49%" />
+  <img alt="everything-gemini-code" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/everything-gemini-code-light.svg" width="413" />
 </picture>
 </a>
 <a href="https://github.com/Jamkris/Github-Gist-Status">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/github-gist-status-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/github-gist-status-light.svg" />
-  <img alt="Github-Gist-Status" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/github-gist-status-light.svg" width="49%" />
+  <img alt="Github-Gist-Status" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/github-gist-status-light.svg" width="413" />
 </picture>
 </a>
 </p>
@@ -57,7 +64,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/gemini-cli-ko-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/gemini-cli-ko-light.svg" />
-  <img alt="gemini-cli-ko" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/gemini-cli-ko-light.svg" width="49%" />
+  <img alt="gemini-cli-ko" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/gemini-cli-ko-light.svg" width="413" />
 </picture>
 </a>
 </p>

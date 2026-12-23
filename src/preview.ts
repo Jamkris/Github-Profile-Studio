@@ -91,16 +91,19 @@ function buildPreviewHtml(
       border-color: #2f81f7;
       color: #2f81f7;
     }
-    .stack { display: flex; flex-direction: column; gap: 16px; }
-    .card-wrap svg { width: 100%; height: auto; display: block; }
-    .projects-grid {
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+    .card-wrap svg { max-width: 100%; height: auto; display: block; }
+    .two-col-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
-    .projects-grid a { display: block; text-decoration: none; transition: transform 0.12s ease; }
-    .projects-grid a:hover { transform: translateY(-2px); }
-    .projects-grid svg { width: 100%; height: auto; display: block; }
+    @media (max-width: 680px) {
+      .two-col-grid { grid-template-columns: 1fr; }
+    }
+    .two-col-grid a { display: block; text-decoration: none; transition: transform 0.12s ease; }
+    .two-col-grid a:hover { transform: translateY(-2px); }
+    .two-col-grid svg { width: 100%; height: auto; display: block; }
     .snippet-box {
       margin-top: 28px;
       padding: 16px;
@@ -193,6 +196,11 @@ const server = http.createServer(async (req, res) => {
 
     const blocksHtml = bundle.renderedSections
       .map((section) => {
+        if (section === "activity") {
+          const commitsSvg = fileMap.get(`activity-commits-${mode}.svg`) ?? "";
+          const overviewSvg = fileMap.get(`activity-overview-${mode}.svg`) ?? "";
+          return `<div class="two-col-grid"><div>${commitsSvg}</div><div>${overviewSvg}</div></div>`;
+        }
         if (section === "projects") {
           const cards = config.projects
             .map((project, idx) => {
@@ -203,7 +211,7 @@ const server = http.createServer(async (req, res) => {
             })
             .filter(Boolean)
             .join("\n");
-          return `<div class="projects-grid">${cards}</div>`;
+          return `<div class="two-col-grid">${cards}</div>`;
         }
         const svg = fileMap.get(`${section}-${mode}.svg`) ?? "";
         return svg ? `<div class="card-wrap">${svg}</div>` : "";

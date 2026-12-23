@@ -1,15 +1,20 @@
 import type { ProfileConfig } from "../schema.js";
 import type { ThemeTokens } from "../themes/types.js";
-import { escapeXml, renderSvgFrame, wrapText } from "../utils/svg.js";
+import {
+  escapeXml,
+  estimateTextWidth,
+  renderSvgFrame,
+  wrapText,
+} from "../utils/svg.js";
 
 export function renderIntroduceCard(
   config: ProfileConfig,
   theme: ThemeTokens
 ): string {
-  const width = config.layout.width;
+  const maxWidth = config.layout.width;
   const bordered = config.theme.bordered;
   const padX = bordered ? 24 : 0;
-  const innerWidth = width - padX * 2;
+  const innerWidth = maxWidth - padX * 2;
   const { title, italic, paragraphs } = config.introduce;
 
   const elements: string[] = [];
@@ -19,6 +24,7 @@ export function renderIntroduceCard(
   const textX = padX + 14;
   const textMaxW = innerWidth - 18;
   const blockStartY = cursorY - 12;
+  let maxContentRight = textX + 200;
 
   paragraphs.forEach((group, groupIdx) => {
     const isFirstGroup = groupIdx === 0;
@@ -27,6 +33,10 @@ export function renderIntroduceCard(
     for (const rawLine of group) {
       const wrapped = wrapText(rawLine, textMaxW, 13.5, 4);
       for (const line of wrapped) {
+        const lineRight =
+          textX + estimateTextWidth(line, 13.5, isFirstGroup) + 8;
+        if (lineRight > maxContentRight) maxContentRight = lineRight;
+
         elements.push(
           `  <text x="${textX}" y="${cursorY}" font-size="13.5" font-weight="${isFirstGroup ? "500" : "400"}"${fontStyle} fill="${textColor}">${escapeXml(line)}</text>`
         );
@@ -46,6 +56,9 @@ export function renderIntroduceCard(
     );
   }
 
+  const width = bordered
+    ? maxWidth
+    : Math.min(maxWidth, Math.max(360, Math.ceil(maxContentRight)));
   const height = Math.max(cursorY + (bordered ? 10 : -8), 32);
 
   return renderSvgFrame({

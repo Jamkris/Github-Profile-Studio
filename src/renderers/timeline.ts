@@ -31,7 +31,7 @@ export function renderTimelineCard(
   config: ProfileConfig,
   theme: ThemeTokens
 ): string {
-  const width = config.layout.width;
+  const maxWidth = config.layout.width;
   const bordered = config.theme.bordered;
   const padX = bordered ? 24 : 0;
   const { title, items } = config.timeline;
@@ -41,10 +41,11 @@ export function renderTimelineCard(
 
   const railX = padX + 6;
   const contentX = padX + 24;
-  const contentMaxW = width - padX - contentX;
+  const contentMaxW = maxWidth - padX - contentX;
 
   const dotYs: number[] = [];
   const itemElements: string[] = [];
+  let maxContentRight = contentX + 240;
 
   items.forEach((item, idx) => {
     const dotY = cursorY - 4;
@@ -62,11 +63,13 @@ export function renderTimelineCard(
 
     // Title next to period pill
     const titleX = contentX + periodW + 12;
-    const titleMaxW = Math.max(120, width - padX - titleX);
+    const titleMaxW = Math.max(120, maxWidth - padX - titleX);
     const titleLines = wrapText(item.title, titleMaxW, 13.5, 2);
 
     titleLines.forEach((line, lineIdx) => {
       const y = cursorY + lineIdx * 19;
+      const right = titleX + estimateTextWidth(line, 13.5, true) + 10;
+      if (right > maxContentRight) maxContentRight = right;
       itemElements.push(
         `  <text x="${titleX}" y="${y}" font-size="13.5" font-weight="700">${renderWithMentions(line, theme.text, theme.accent)}</text>`
       );
@@ -77,6 +80,8 @@ export function renderTimelineCard(
     if (item.description) {
       const descLines = wrapText(item.description, contentMaxW, 12.5, 2);
       for (const line of descLines) {
+        const right = contentX + estimateTextWidth(line, 12.5, false) + 10;
+        if (right > maxContentRight) maxContentRight = right;
         itemElements.push(
           `  <text x="${contentX}" y="${cursorY}" font-size="12.5" font-weight="400">${renderWithMentions(line, theme.textMuted, theme.accent)}</text>`
         );
@@ -113,6 +118,9 @@ export function renderTimelineCard(
 
   elements.push(...itemElements);
 
+  const width = bordered
+    ? maxWidth
+    : Math.min(maxWidth, Math.max(380, Math.ceil(maxContentRight)));
   const height = Math.max(cursorY + (bordered ? 14 : -4), 36);
 
   return renderSvgFrame({

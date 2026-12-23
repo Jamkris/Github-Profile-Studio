@@ -14,16 +14,17 @@ function buildPictureBlock({
   name,
   alt,
   href,
-  width = "100%",
+  width,
 }: PictureBlockOptions): string {
   const darkSrc = `${rawBase}/${name}-dark.svg`;
   const lightSrc = `${rawBase}/${name}-light.svg`;
+  const widthAttr = width ? ` width="${width}"` : "";
 
   const picture = [
     `<picture>`,
     `  <source media="(prefers-color-scheme: dark)" srcset="${darkSrc}" />`,
     `  <source media="(prefers-color-scheme: light)" srcset="${lightSrc}" />`,
-    `  <img alt="${alt}" src="${lightSrc}" width="${width}" />`,
+    `  <img alt="${alt}" src="${lightSrc}"${widthAttr} />`,
     `</picture>`,
   ].join("\n");
 
@@ -33,7 +34,25 @@ function buildPictureBlock({
   return picture;
 }
 
+function buildActivityPair(config: ProfileConfig, rawBase: string): string {
+  const halfWidth = String(Math.floor((config.layout.width - 14) / 2));
+  const commitsCard = buildPictureBlock({
+    rawBase,
+    name: "activity-commits",
+    alt: `${config.profile.displayName} Commit Activity`,
+    width: halfWidth,
+  });
+  const overviewCard = buildPictureBlock({
+    rawBase,
+    name: "activity-overview",
+    alt: `${config.profile.displayName} GitHub Overview`,
+    width: halfWidth,
+  });
+  return `<p>\n${commitsCard}\n${overviewCard}\n</p>`;
+}
+
 function buildProjectsGrid(config: ProfileConfig, rawBase: string): string {
+  const halfWidth = String(Math.floor((config.layout.width - 14) / 2));
   const rows: string[] = ["### Featured Projects", ""];
 
   for (let i = 0; i < config.projects.length; i += 2) {
@@ -45,7 +64,7 @@ function buildProjectsGrid(config: ProfileConfig, rawBase: string): string {
         name: `project/${slug}`,
         alt: project.name,
         href: project.url,
-        width: "49%",
+        width: halfWidth,
       });
     });
 
@@ -75,7 +94,7 @@ export function renderReadmeSnippet(
   ];
 
   const sectionMeta: Record<
-    Exclude<SectionKey, "projects">,
+    Exclude<SectionKey, "projects" | "activity">,
     { alt: string; href?: string }
   > = {
     header: {
@@ -88,9 +107,6 @@ export function renderReadmeSnippet(
     timeline: {
       alt: config.timeline.title,
     },
-    activity: {
-      alt: config.activity.title,
-    },
     stack: {
       alt: "Tech Stack",
     },
@@ -98,6 +114,11 @@ export function renderReadmeSnippet(
 
   for (const section of config.layout.order) {
     if (!renderedSections.has(section)) continue;
+
+    if (section === "activity") {
+      blocks.push(buildActivityPair(config, rawBase), "");
+      continue;
+    }
 
     if (section === "projects") {
       blocks.push(buildProjectsGrid(config, rawBase), "");

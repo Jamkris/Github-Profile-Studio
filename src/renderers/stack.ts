@@ -10,10 +10,10 @@ export function renderStackCard(
   config: ProfileConfig,
   theme: ThemeTokens
 ): string {
-  const width = config.layout.width;
+  const maxWidth = config.layout.width;
   const bordered = config.theme.bordered;
   const padX = bordered ? 28 : 0;
-  const maxX = width - padX;
+  const maxX = maxWidth - padX;
   const chipHeight = 28;
   const chipGapX = 8;
   const chipGapY = 8;
@@ -21,6 +21,7 @@ export function renderStackCard(
 
   const elements: string[] = [];
   let cursorY = bordered ? 34 : 14;
+  let maxContentRight = padX + 240;
 
   for (const group of config.techStack) {
     elements.push(
@@ -36,6 +37,9 @@ export function renderStackCard(
         cursorY += chipHeight + chipGapY;
       }
 
+      const right = chipX + chipW + 2;
+      if (right > maxContentRight) maxContentRight = right;
+
       elements.push(
         `  <rect x="${chipX}" y="${cursorY}" width="${chipW}" height="${chipHeight}" rx="6" fill="${theme.chipBg}" stroke="${theme.chipBorder}" stroke-width="1" />`,
         `  <text x="${chipX + chipW / 2}" y="${cursorY + 18}" text-anchor="middle" font-size="12.5" font-weight="500" fill="${theme.chipText}">${escapeXml(item)}</text>`
@@ -47,6 +51,9 @@ export function renderStackCard(
     cursorY += chipHeight + 20;
   }
 
+  const width = bordered
+    ? maxWidth
+    : Math.min(maxWidth, Math.max(360, Math.ceil(maxContentRight)));
   const height = Math.max(cursorY + (bordered ? 6 : -16), 48);
 
   return renderSvgFrame({

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="172" viewBox="0 0 840 172" role="img" aria-label="Tech Stack">
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="172" viewBox="0 0 360 172" role="img" aria-label="Tech Stack">
   <title>Tech Stack</title>
-  <rect x="0" y="0" width="840" height="172" rx="12" fill="#FFFFFF" />
+  <rect x="0" y="0" width="360" height="172" rx="12" fill="#FFFFFF" />
   <g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
   <text x="0" y="14" font-size="12" font-weight="600" fill="#6E7781">Languages</text>
   <rect x="0" y="24" width="96" height="28" rx="6" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1" />
