@@ -11,7 +11,7 @@
 		"role": "Software Engineer",
 		"bio": "Nothing Changes If You Don't Try. Building developer tools, web experiences, and open-source workflows.",
 		"location": "Seoul, South Korea",
-		"status": "Building Github-Profile-Studio"
+		"status": "Taking a bit of a break"
 	},
 	"introduce": {
 		"enabled": true,
@@ -170,12 +170,6 @@
 	],
 	"layout": {
 		"width": 840,
-		"order": [
-			"header",
-			"introduce",
-			"timeline",
-			"projects",
-			"activity"
-		]
+		"order": ["header", "introduce", "timeline", "projects", "activity"]
 	}
 }
