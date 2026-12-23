@@ -31,6 +31,5 @@ export interface GitHubRepoSnapshot {
   forks: number;
   release: string | null;
   language: string | null;
-  languageColor: string | null;
   url: string;
 }

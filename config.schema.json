@@ -140,7 +140,6 @@
           "name": { "type": "string", "minLength": 1 },
           "description": { "type": "string" },
           "language": { "type": "string" },
-          "languageColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
           "stars": { "type": "number", "minimum": 0 },
           "forks": { "type": "number", "minimum": 0 },
           "release": { "type": "string" },

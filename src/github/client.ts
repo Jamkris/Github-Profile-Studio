@@ -367,7 +367,6 @@ export async function fetchGitHubRepo(
     forks: data.forks_count,
     release: releaseTag,
     language: data.language,
-    languageColor: null,
     url: data.html_url,
   };
 }

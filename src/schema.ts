@@ -122,7 +122,6 @@ export const profileConfigSchema = z.object({
         name: z.string().min(1),
         description: z.string().default(""),
         language: z.string().optional(),
-        languageColor: hexColorSchema.optional(),
         stars: z.number().min(0).default(0),
         forks: z.number().min(0).optional(),
         release: z.string().optional(),
