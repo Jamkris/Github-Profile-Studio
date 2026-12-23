@@ -11,7 +11,8 @@ export function renderStackCard(
   theme: ThemeTokens
 ): string {
   const width = config.layout.width;
-  const padX = 28;
+  const bordered = config.theme.bordered;
+  const padX = bordered ? 28 : 0;
   const maxX = width - padX;
   const chipHeight = 28;
   const chipGapX = 8;
@@ -19,12 +20,7 @@ export function renderStackCard(
   const chipPadX = 12;
 
   const elements: string[] = [];
-  let cursorY = 38;
-
-  elements.push(
-    `  <text x="${padX}" y="${cursorY}" font-size="15" font-weight="700" fill="${theme.text}">Tech Stack</text>`
-  );
-  cursorY += 24;
+  let cursorY = bordered ? 34 : 14;
 
   for (const group of config.techStack) {
     elements.push(
@@ -48,10 +44,10 @@ export function renderStackCard(
       chipX += chipW + chipGapX;
     }
 
-    cursorY += chipHeight + 22;
+    cursorY += chipHeight + 20;
   }
 
-  const height = Math.max(cursorY + 4, 96);
+  const height = Math.max(cursorY + (bordered ? 6 : -16), 48);
 
   return renderSvgFrame({
     width,
@@ -59,5 +55,6 @@ export function renderStackCard(
     title: "Tech Stack",
     theme,
     body: elements.join("\n"),
+    bordered,
   });
 }

@@ -12,20 +12,23 @@ export function renderHeaderCard(
   theme: ThemeTokens
 ): string {
   const width = config.layout.width;
-  const padX = 28;
+  const bordered = config.theme.bordered;
+  const padX = bordered ? 28 : 0;
   const innerWidth = width - padX * 2;
   const { displayName, username, role, bio, location, status } = config.profile;
 
   const elements: string[] = [];
 
-  // Subtle top accent bar clipped to card corners
-  elements.push(
-    `  <clipPath id="header-clip"><rect x="1" y="1" width="${width - 2}" height="10" rx="${Math.max(theme.radius - 1, 0)}" /></clipPath>`,
-    `  <rect x="1" y="1" width="${width - 2}" height="4" fill="${theme.accent}" clip-path="url(#header-clip)" />`
-  );
+  // Subtle top accent bar only when bordered
+  if (bordered) {
+    elements.push(
+      `  <clipPath id="header-clip"><rect x="1" y="1" width="${width - 2}" height="10" rx="${Math.max(theme.radius - 1, 0)}" /></clipPath>`,
+      `  <rect x="1" y="1" width="${width - 2}" height="4" fill="${theme.accent}" clip-path="url(#header-clip)" />`
+    );
+  }
 
   // Display name + @username
-  let cursorY = 44;
+  let cursorY = bordered ? 44 : 26;
   const nameText = escapeXml(displayName);
   const handleText = `@${escapeXml(username)}`;
   const nameWidth = estimateTextWidth(displayName, 24, true);
@@ -65,11 +68,11 @@ export function renderHeaderCard(
   // Footer metadata row (location + status)
   const hasMeta = Boolean(location || status);
   if (hasMeta) {
-    cursorY += 8;
+    cursorY += 6;
     elements.push(
       `  <line x1="${padX}" y1="${cursorY}" x2="${width - padX}" y2="${cursorY}" stroke="${theme.border}" stroke-width="1" />`
     );
-    cursorY += 24;
+    cursorY += 22;
 
     let metaX = padX;
     if (status) {
@@ -86,18 +89,17 @@ export function renderHeaderCard(
       );
     }
 
-    cursorY += 22;
+    cursorY += bordered ? 22 : 6;
   } else {
-    cursorY += 12;
+    cursorY += bordered ? 12 : 2;
   }
-
-  const height = cursorY;
 
   return renderSvgFrame({
     width,
-    height,
+    height: cursorY,
     title: `${displayName} (@${username}) Profile Header`,
     theme,
     body: elements.join("\n"),
+    bordered,
   });
 }

@@ -67,6 +67,7 @@ export const profileConfigSchema = z.object({
       preset: themePresetSchema.default("minimal"),
       accentColor: hexColorSchema.optional(),
       borderRadius: z.number().min(0).max(24).default(12),
+      bordered: z.boolean().default(false),
     })
     .default({}),
   links: z

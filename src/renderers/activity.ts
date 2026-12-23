@@ -32,7 +32,9 @@ export function renderActivityCard(
   theme: ThemeTokens
 ): string {
   const width = config.layout.width;
-  const padX = 2;
+  const bordered = config.theme.bordered;
+  const padX = bordered ? 20 : 1;
+  const padY = bordered ? 20 : 1;
   const innerWidth = width - padX * 2;
   const { title, activityTitle, overviewTitle, allCommits, timeOfDay, overview } =
     config.activity;
@@ -43,7 +45,7 @@ export function renderActivityCard(
 
   const gap = 14;
   const winW = Math.floor((innerWidth - gap) / 2);
-  const winTop = 2;
+  const winTop = padY;
   const winHeaderH = 34;
   const winBodyPadY = 16;
   const winH = 196;
@@ -136,7 +138,7 @@ export function renderActivityCard(
     );
   });
 
-  const height = winTop + winH + 2;
+  const height = winTop + winH + padY;
 
   return renderSvgFrame({
     width,
@@ -144,5 +146,6 @@ export function renderActivityCard(
     title,
     theme,
     body: elements.filter(Boolean).join("\n"),
+    bordered,
   });
 }

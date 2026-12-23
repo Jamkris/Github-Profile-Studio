@@ -32,11 +32,12 @@ export function renderTimelineCard(
   theme: ThemeTokens
 ): string {
   const width = config.layout.width;
-  const padX = 16;
+  const bordered = config.theme.bordered;
+  const padX = bordered ? 24 : 0;
   const { title, items } = config.timeline;
 
   const elements: string[] = [];
-  let cursorY = 26;
+  let cursorY = bordered ? 34 : 18;
 
   const railX = padX + 6;
   const contentX = padX + 24;
@@ -112,7 +113,7 @@ export function renderTimelineCard(
 
   elements.push(...itemElements);
 
-  const height = Math.max(cursorY + 10, 48);
+  const height = Math.max(cursorY + (bordered ? 14 : -4), 36);
 
   return renderSvgFrame({
     width,
@@ -120,5 +121,6 @@ export function renderTimelineCard(
     title,
     theme,
     body: elements.join("\n"),
+    bordered,
   });
 }

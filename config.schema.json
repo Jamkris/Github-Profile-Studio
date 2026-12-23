@@ -69,7 +69,8 @@
           "enum": ["minimal", "tokyo-night", "catppuccin", "terminal"]
         },
         "accentColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
-        "borderRadius": { "type": "number", "minimum": 0, "maximum": 24 }
+        "borderRadius": { "type": "number", "minimum": 0, "maximum": 24 },
+        "bordered": { "type": "boolean", "default": false }
       }
     },
     "links": {

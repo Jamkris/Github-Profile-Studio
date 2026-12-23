@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="174" viewBox="0 0 840 174" role="img" aria-label="Introduce">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="150" viewBox="0 0 840 150" role="img" aria-label="Introduce">
   <title>Introduce</title>
-  <rect x="0" y="0" width="840" height="174" rx="12" fill="#FFFFFF" />
+  <rect x="0" y="0" width="840" height="150" rx="12" fill="#FFFFFF" />
   <g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
-  <text x="30" y="26" font-size="13.5" font-weight="500" font-style="italic" fill="#1F2328">Always Accept New.</text>
-  <text x="30" y="48" font-size="13.5" font-weight="500" font-style="italic" fill="#1F2328">New tech, new domains, new tools. I don&apos;t stop at the unfamiliar.</text>
-  <text x="30" y="70" font-size="13.5" font-weight="500" font-style="italic" fill="#1F2328">I&apos;d rather try and learn than let it pass. Embrace, build, grow.</text>
-  <text x="30" y="102" font-size="13.5" font-weight="400" font-style="italic" fill="#59636E">새로운 기술, 새로운 도메인, 새로운 도구 앞에서 멈추지 않습니다.</text>
-  <text x="30" y="124" font-size="13.5" font-weight="400" font-style="italic" fill="#59636E">막연한 낯설음 때문에 기회를 지나치기보다, 직접 부딪히고 배우는 쪽을 선택합니다.</text>
-  <text x="30" y="146" font-size="13.5" font-weight="400" font-style="italic" fill="#59636E">수용하고, 구축하며, 그렇게 성장합니다.</text>
-  <rect x="16" y="14" width="3" height="140" rx="1.5" fill="#2F81F7" />
+  <text x="14" y="16" font-size="13.5" font-weight="500" font-style="italic" fill="#1F2328">Always Accept New.</text>
+  <text x="14" y="38" font-size="13.5" font-weight="500" font-style="italic" fill="#1F2328">New tech, new domains, new tools. I don&apos;t stop at the unfamiliar.</text>
+  <text x="14" y="60" font-size="13.5" font-weight="500" font-style="italic" fill="#1F2328">I&apos;d rather try and learn than let it pass. Embrace, build, grow.</text>
+  <text x="14" y="92" font-size="13.5" font-weight="400" font-style="italic" fill="#59636E">새로운 기술, 새로운 도메인, 새로운 도구 앞에서 멈추지 않습니다.</text>
+  <text x="14" y="114" font-size="13.5" font-weight="400" font-style="italic" fill="#59636E">막연한 낯설음 때문에 기회를 지나치기보다, 직접 부딪히고 배우는 쪽을 선택합니다.</text>
+  <text x="14" y="136" font-size="13.5" font-weight="400" font-style="italic" fill="#59636E">수용하고, 구축하며, 그렇게 성장합니다.</text>
+  <rect x="0" y="4" width="3" height="140" rx="1.5" fill="#2F81F7" />
   </g>
 </svg>

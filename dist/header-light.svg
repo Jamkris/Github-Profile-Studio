@@ -1,17 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="145" viewBox="0 0 840 145" role="img" aria-label="SeungHyun (@Jamkris) Profile Header">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="107" viewBox="0 0 840 107" role="img" aria-label="SeungHyun (@Jamkris) Profile Header">
   <title>SeungHyun (@Jamkris) Profile Header</title>
-  <rect x="0" y="0" width="840" height="145" rx="12" fill="#FFFFFF" />
+  <rect x="0" y="0" width="840" height="107" rx="12" fill="#FFFFFF" />
   <g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
-  <clipPath id="header-clip"><rect x="1" y="1" width="838" height="10" rx="11" /></clipPath>
-  <rect x="1" y="1" width="838" height="4" fill="#2F81F7" clip-path="url(#header-clip)" />
-  <text x="28" y="44" font-size="24" font-weight="700" fill="#1F2328">SeungHyun</text>
-  <text x="169" y="44" font-size="14" font-weight="500" fill="#59636E">@Jamkris</text>
-  <rect x="672" y="25" width="140" height="26" rx="13" fill="#DDF4FF" />
-  <text x="742" y="42" text-anchor="middle" font-size="12" font-weight="600" fill="#2F81F7">Software Engineer</text>
-  <text x="28" y="70" font-size="14" font-weight="400" fill="#59636E">Nothing Changes If You Don&apos;t Try. Building developer tools, web experiences, and open-source workflows.</text>
-  <line x1="28" y1="99" x2="812" y2="99" stroke="#D0D7DE" stroke-width="1" />
-  <circle cx="32" cy="119" r="4" fill="#1A7F37" />
-  <text x="43" y="123" font-size="12.5" font-weight="500" fill="#1F2328">Building Github-Profile-Studio</text>
-  <text x="265" y="123" font-size="12.5" font-weight="400" fill="#6E7781">Seoul, South Korea</text>
+  <text x="0" y="26" font-size="24" font-weight="700" fill="#1F2328">SeungHyun</text>
+  <text x="141" y="26" font-size="14" font-weight="500" fill="#59636E">@Jamkris</text>
+  <rect x="700" y="7" width="140" height="26" rx="13" fill="#DDF4FF" />
+  <text x="770" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="#2F81F7">Software Engineer</text>
+  <text x="0" y="52" font-size="14" font-weight="400" fill="#59636E">Nothing Changes If You Don&apos;t Try. Building developer tools, web experiences, and open-source workflows.</text>
+  <line x1="0" y1="79" x2="840" y2="79" stroke="#D0D7DE" stroke-width="1" />
+  <circle cx="4" cy="97" r="4" fill="#1A7F37" />
+  <text x="15" y="101" font-size="12.5" font-weight="500" fill="#1F2328">Building Github-Profile-Studio</text>
+  <text x="237" y="101" font-size="12.5" font-weight="400" fill="#6E7781">Seoul, South Korea</text>
   </g>
 </svg>

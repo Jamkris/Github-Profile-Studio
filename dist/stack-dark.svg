@@ -1,34 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="246" viewBox="0 0 840 246" role="img" aria-label="Tech Stack">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="172" viewBox="0 0 840 172" role="img" aria-label="Tech Stack">
   <title>Tech Stack</title>
-  <rect x="0" y="0" width="840" height="246" rx="12" fill="#0D1117" />
+  <rect x="0" y="0" width="840" height="172" rx="12" fill="#0D1117" />
   <g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
-  <text x="28" y="38" font-size="15" font-weight="700" fill="#E6EDF3">Tech Stack</text>
-  <text x="28" y="62" font-size="12" font-weight="600" fill="#6E7681">Languages</text>
-  <rect x="28" y="72" width="96" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
-  <text x="76" y="90" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">TypeScript</text>
-  <rect x="132" y="72" width="96" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
-  <text x="180" y="90" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">JavaScript</text>
-  <rect x="236" y="72" width="69" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
-  <text x="270.5" y="90" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">Python</text>
-  <rect x="313" y="72" width="56" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
-  <text x="341" y="90" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">Shell</text>
-  <text x="28" y="122" font-size="12" font-weight="600" fill="#6E7681">Frameworks &amp; Runtime</text>
-  <rect x="28" y="132" width="62" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
-  <text x="59" y="150" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">React</text>
-  <rect x="98" y="132" width="74" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
-  <text x="135" y="150" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">Next.js</text>
-  <rect x="180" y="132" width="74" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
-  <text x="217" y="150" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">Node.js</text>
-  <rect x="262" y="132" width="102" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
-  <text x="313" y="150" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">Tailwind CSS</text>
-  <text x="28" y="182" font-size="12" font-weight="600" fill="#6E7681">Tools &amp; Infra</text>
-  <rect x="28" y="192" width="120" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
-  <text x="88" y="210" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">GitHub Actions</text>
-  <rect x="156" y="192" width="69" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
-  <text x="190.5" y="210" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">Docker</text>
-  <rect x="233" y="192" width="54" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
-  <text x="260" y="210" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">Yarn</text>
-  <rect x="295" y="192" width="44" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
-  <text x="317" y="210" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">Git</text>
+  <text x="0" y="14" font-size="12" font-weight="600" fill="#6E7681">Languages</text>
+  <rect x="0" y="24" width="96" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
+  <text x="48" y="42" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">TypeScript</text>
+  <rect x="104" y="24" width="96" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
+  <text x="152" y="42" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">JavaScript</text>
+  <rect x="208" y="24" width="69" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
+  <text x="242.5" y="42" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">Python</text>
+  <rect x="285" y="24" width="56" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
+  <text x="313" y="42" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">Shell</text>
+  <text x="0" y="72" font-size="12" font-weight="600" fill="#6E7681">Frameworks &amp; Runtime</text>
+  <rect x="0" y="82" width="62" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
+  <text x="31" y="100" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">React</text>
+  <rect x="70" y="82" width="74" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
+  <text x="107" y="100" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">Next.js</text>
+  <rect x="152" y="82" width="74" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
+  <text x="189" y="100" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">Node.js</text>
+  <rect x="234" y="82" width="102" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
+  <text x="285" y="100" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">Tailwind CSS</text>
+  <text x="0" y="130" font-size="12" font-weight="600" fill="#6E7681">Tools &amp; Infra</text>
+  <rect x="0" y="140" width="120" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
+  <text x="60" y="158" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">GitHub Actions</text>
+  <rect x="128" y="140" width="69" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
+  <text x="162.5" y="158" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">Docker</text>
+  <rect x="205" y="140" width="54" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
+  <text x="232" y="158" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">Yarn</text>
+  <rect x="267" y="140" width="44" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1" />
+  <text x="289" y="158" text-anchor="middle" font-size="12.5" font-weight="500" fill="#E6EDF3">Git</text>
   </g>
 </svg>
