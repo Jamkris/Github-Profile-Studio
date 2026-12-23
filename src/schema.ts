@@ -121,6 +121,9 @@ export const profileConfigSchema = z.object({
         language: z.string().optional(),
         languageColor: hexColorSchema.optional(),
         stars: z.number().min(0).default(0),
+        forks: z.number().min(0).optional(),
+        release: z.string().optional(),
+        showForks: z.boolean().default(true),
         sync: z.boolean().default(true),
         url: z.string().url(),
       })

@@ -271,8 +271,46 @@ interface RestRepoResponse {
   name: string;
   description: string | null;
   stargazers_count: number;
+  forks_count: number;
   language: string | null;
   html_url: string;
+}
+
+interface RestReleaseResponse {
+  tag_name?: string;
+}
+
+interface RestTagResponse {
+  name?: string;
+}
+
+async function fetchLatestReleaseTag(
+  owner: string,
+  repo: string,
+  headers: Record<string, string>
+): Promise<string | null> {
+  try {
+    const releaseRes = await fetch(
+      `${GITHUB_REST_BASE}/repos/${owner}/${repo}/releases/latest`,
+      { headers }
+    );
+    if (releaseRes.ok) {
+      const release = (await releaseRes.json()) as RestReleaseResponse;
+      if (release.tag_name) return release.tag_name;
+    }
+
+    const tagsRes = await fetch(
+      `${GITHUB_REST_BASE}/repos/${owner}/${repo}/tags?per_page=1`,
+      { headers }
+    );
+    if (tagsRes.ok) {
+      const tags = (await tagsRes.json()) as RestTagResponse[];
+      if (tags[0]?.name) return tags[0].name;
+    }
+  } catch {
+    // Ignore release lookup errors and fall back to config.json
+  }
+  return null;
 }
 
 export async function fetchGitHubRepo(
@@ -288,19 +326,22 @@ export async function fetchGitHubRepo(
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(`${GITHUB_REST_BASE}/repos/${owner}/${repo}`, {
-    headers,
-  });
+  const [repoRes, releaseTag] = await Promise.all([
+    fetch(`${GITHUB_REST_BASE}/repos/${owner}/${repo}`, { headers }),
+    fetchLatestReleaseTag(owner, repo, headers),
+  ]);
 
-  if (!response.ok) {
+  if (!repoRes.ok) {
     return null;
   }
 
-  const data = (await response.json()) as RestRepoResponse;
+  const data = (await repoRes.json()) as RestRepoResponse;
   return {
     name: data.name,
     description: data.description,
     stars: data.stargazers_count,
+    forks: data.forks_count,
+    release: releaseTag,
     language: data.language,
     languageColor: null,
     url: data.html_url,
@@ -378,6 +419,8 @@ export async function enrichConfigWithGitHub(
           description: project.description || snapshot.description || "",
           language: snapshot.language ?? project.language,
           stars: snapshot.stars,
+          forks: snapshot.forks,
+          release: snapshot.release ?? project.release,
         };
       } catch {
         return project;

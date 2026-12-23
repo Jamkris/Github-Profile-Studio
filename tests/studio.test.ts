@@ -65,6 +65,13 @@ describe("Profile config & theme rendering", () => {
         (f) => f.filename === "timeline-dark.svg"
       );
       assert.ok(timelineDark?.content.includes("@missgoAuctionTeam"));
+      const projectsDark = bundle.files.find(
+        (f) => f.filename === "projects-dark.svg"
+      );
+      assert.ok(projectsDark?.content.includes(">stars<"));
+      assert.ok(projectsDark?.content.includes(">forks<"));
+      assert.ok(projectsDark?.content.includes(">release<"));
+      assert.ok(projectsDark?.content.includes("v1.3.15"));
       assert.ok(bundle.snippet.includes("introduce-dark.svg"));
       assert.ok(bundle.snippet.includes("timeline-dark.svg"));
       assert.ok(bundle.snippet.includes("<picture>"));

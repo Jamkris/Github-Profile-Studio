@@ -103,15 +103,19 @@
       "description": "A harness engineering toolkit for Gemini CLI & Antigravity workflows.",
       "language": "TypeScript",
       "languageColor": "#3178C6",
-      "stars": 0,
+      "stars": 97,
+      "forks": 25,
+      "release": "v1.3.15",
       "url": "https://github.com/Jamkris/everything-gemini-code"
     },
     {
       "name": "Github-Gist-Status",
-      "description": "Automated GitHub activity & overview status generator.",
+      "description": "A profile widget that keeps your pinned Gists alive.",
       "language": "TypeScript",
       "languageColor": "#3178C6",
-      "stars": 0,
+      "stars": 5,
+      "forks": 0,
+      "release": "v1.0.1",
       "url": "https://github.com/Jamkris/Github-Gist-Status"
     },
     {
@@ -120,6 +124,7 @@
       "language": "Markdown",
       "languageColor": "#083FA1",
       "stars": 0,
+      "forks": 0,
       "url": "https://github.com/Jamkris/gemini-cli-ko"
     }
   ],

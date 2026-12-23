@@ -643,8 +643,17 @@
       return frame(w, Math.max(y + 4, 96), "Tech Stack", t, r, el.join(""));
     }
 
+    function splitBadge(id, x, y, label, val, labelBg, valBg) {
+      const lw = estWidth(label, 11, false) + 14, vw = estWidth(val, 11, true) + 14, tw = lw + vw;
+      return {
+        width: tw,
+        svg: `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${tw}" height="20" rx="4" /></clipPath><g clip-path="url(#${id})"><rect x="${x}" y="${y}" width="${lw}" height="20" fill="${labelBg}" /><rect x="${x + lw}" y="${y}" width="${vw}" height="20" fill="${valBg}" /><text x="${x + lw / 2}" y="${y + 13.5}" text-anchor="middle" font-size="11" font-weight="500" fill="#FFFFFF">${esc(label)}</text><text x="${x + lw + vw / 2}" y="${y + 13.5}" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">${esc(val)}</text></g>`
+      };
+    }
+
     function renderProjects(cfg, t, r) {
-      const w = cfg.layout.width || 840, px = 28, iw = w - px * 2, gap = 14, cw = Math.floor((iw - gap) / 2), ch = 112, cr = Math.min(r, 8);
+      const w = cfg.layout.width || 840, px = 28, iw = w - px * 2, gap = 14, cw = Math.floor((iw - gap) / 2), ch = 122, cr = Math.min(r, 8);
+      const labelBg = previewMode === "dark" ? "#4B525D" : "#57606A";
       const el = [];
       let y = 38;
       el.push(`<text x="${px}" y="${y}" font-size="15" font-weight="700" fill="${t.text}">Featured Projects</text>`);
@@ -653,12 +662,27 @@
         const x = px + (i % 2) * (cw + gap), py = y + Math.floor(i / 2) * (ch + gap);
         el.push(`<rect x="${x}" y="${py}" width="${cw}" height="${ch}" rx="${cr}" fill="${t.surface}" stroke="${t.border}" />`);
         el.push(`<text x="${x + 16}" y="${py + 26}" font-size="14" font-weight="700" fill="${t.accent}">${esc(p.name)}</text>`);
+        if (p.language) {
+          const langW = estWidth(p.language, 11, true), lx = x + cw - 16;
+          el.push(`<circle cx="${lx - langW - 9}" cy="${py + 21.5}" r="3.5" fill="${p.languageColor || t.accent}" />`);
+          el.push(`<text x="${lx}" y="${py + 25}" text-anchor="end" font-size="11" font-weight="500" fill="${t.textSubtle}">${esc(p.language)}</text>`);
+        }
         wrap(p.description, cw - 32, 12.5, 2).forEach((line, li) => {
           el.push(`<text x="${x + 16}" y="${py + 48 + li * 18}" font-size="12.5" fill="${t.textMuted}">${esc(line)}</text>`);
         });
-        if (p.language) {
-          el.push(`<circle cx="${x + 20}" cy="${py + ch - 20}" r="4" fill="${p.languageColor || t.accent}" />`);
-          el.push(`<text x="${x + 30}" y="${py + ch - 16}" font-size="11.5" font-weight="500" fill="${t.textSubtle}">${esc(p.language)}</text>`);
+        const by = py + ch - 32;
+        let bx = x + 16;
+        const sb = splitBadge(`ps-${i}`, bx, by, "stars", String(p.stars ?? 0), labelBg, "#E59819");
+        el.push(sb.svg);
+        bx += sb.width + 6;
+        if (p.showForks !== false && p.forks !== undefined) {
+          const fb = splitBadge(`pf-${i}`, bx, by, "forks", String(p.forks), labelBg, "#4C8BF5");
+          el.push(fb.svg);
+          bx += fb.width + 6;
+        }
+        if (p.release) {
+          const rb = splitBadge(`pr-${i}`, bx, by, "release", p.release, labelBg, "#2EA87E");
+          el.push(rb.svg);
         }
       });
       const rows = Math.ceil((cfg.projects || []).length / 2);

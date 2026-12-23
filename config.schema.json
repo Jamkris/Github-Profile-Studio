@@ -144,6 +144,9 @@
           "language": { "type": "string" },
           "languageColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
           "stars": { "type": "number", "minimum": 0 },
+          "forks": { "type": "number", "minimum": 0 },
+          "release": { "type": "string" },
+          "showForks": { "type": "boolean", "default": true },
           "sync": { "type": "boolean", "default": true },
           "url": { "type": "string", "format": "uri" }
         }
