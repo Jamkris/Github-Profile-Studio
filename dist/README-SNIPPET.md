@@ -52,9 +52,9 @@
 </a>
 <a href="https://github.com/Jamkris/Github-Profile-Studio">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/git-profile-studio-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/git-profile-studio-light.svg" />
-  <img alt="Git-Profile-Studio" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/git-profile-studio-light.svg" width="413" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/github-profile-studio-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/github-profile-studio-light.svg" />
+  <img alt="Github-Profile-Studio" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/github-profile-studio-light.svg" width="413" />
 </picture>
 </a>
 </p>
