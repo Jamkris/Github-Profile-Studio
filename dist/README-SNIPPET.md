@@ -50,6 +50,16 @@
   <img alt="Bastion" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/bastion-light.svg" width="413" />
 </picture>
 </a>
+<a href="https://github.com/Jamkris/Github-Profile-Studio">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/git-profile-studio-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/git-profile-studio-light.svg" />
+  <img alt="Git-Profile-Studio" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/git-profile-studio-light.svg" width="413" />
+</picture>
+</a>
+</p>
+
+<p>
 <a href="https://github.com/Jamkris/everything-gemini-code">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/everything-gemini-code-dark.svg" />
@@ -57,9 +67,6 @@
   <img alt="Everything-Gemini-Code" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/everything-gemini-code-light.svg" width="413" />
 </picture>
 </a>
-</p>
-
-<p>
 <a href="https://github.com/Jamkris/git-env-manager">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/git-env-manager-dark.svg" />
@@ -67,6 +74,9 @@
   <img alt="Git-ENV-Manager" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/git-env-manager-light.svg" width="413" />
 </picture>
 </a>
+</p>
+
+<p>
 <a href="https://github.com/Jamkris/gemini-cli-ko">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/gemini-cli-ko-dark.svg" />
@@ -74,9 +84,6 @@
   <img alt="Gemini-CLI-KO" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/gemini-cli-ko-light.svg" width="413" />
 </picture>
 </a>
-</p>
-
-<p>
 <a href="https://github.com/Chaellimi/Chaellimi_Web">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/chaellimi-dark.svg" />
@@ -84,6 +91,9 @@
   <img alt="Chaellimi" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/chaellimi-light.svg" width="413" />
 </picture>
 </a>
+</p>
+
+<p>
 <a href="https://github.com/Jing5s/Carrier_Web">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/carrier-dark.svg" />
@@ -91,9 +101,6 @@
   <img alt="Carrier" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/carrier-light.svg" width="413" />
 </picture>
 </a>
-</p>
-
-<p>
 <a href="https://github.com/HASH-SQUAD/Harp_Web">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/harp-dark.svg" />
