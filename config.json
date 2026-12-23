@@ -112,6 +112,15 @@
 			"url": "https://github.com/Jamkris/Github-Profile-Studio"
 		},
 		{
+			"name": "Github-Gist-Status",
+			"description": "A status indicator for your GitHub Gists.",
+			"language": "TypeScript",
+			"stars": 97,
+			"forks": 25,
+			"release": "v1.3.15",
+			"url": "https://github.com/Jamkris/Github-Gist-Status"
+		},
+		{
 			"name": "Everything-Gemini-Code",
 			"description": "A harness engineering toolkit for Gemini CLI & Antigravity workflows.",
 			"language": "TypeScript",
