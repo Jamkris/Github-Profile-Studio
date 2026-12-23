@@ -7,7 +7,7 @@
   },
   "profile": {
     "username": "Jamkris",
-    "displayName": "SeungHyun Lee",
+    "displayName": "SeungHyun",
     "role": "Software Engineer",
     "bio": "Nothing Changes If You Don't Try. Building developer tools, web experiences, and open-source workflows.",
     "location": "Seoul, South Korea",
@@ -63,25 +63,22 @@
   "activity": {
     "enabled": true,
     "sync": true,
-    "days": 30,
     "title": "Activity & Overview",
-    "period": "Last 30 Days",
-    "stats": {
-      "commits": 128,
-      "pullRequests": 19,
-      "issues": 14,
-      "streakDays": 21
+    "timezone": "Asia/Seoul",
+    "allCommits": true,
+    "timeOfDay": {
+      "morning": 221,
+      "daytime": 267,
+      "evening": 43,
+      "night": 12
     },
-    "languages": [
-      { "name": "TypeScript", "percent": 48, "color": "#3178C6" },
-      { "name": "JavaScript", "percent": 22, "color": "#F1E05A" },
-      { "name": "Python", "percent": 18, "color": "#3572A5" },
-      { "name": "Shell", "percent": 12, "color": "#89E051" }
-    ],
-    "highlights": [
-      "Most active window: Evening (KST)",
-      "Primary focus: Open-source developer tooling"
-    ]
+    "overview": {
+      "totalStars": 116,
+      "totalCommits": 10144,
+      "totalPRs": 462,
+      "totalIssues": 105,
+      "contributedTo": 2
+    }
   },
   "techStack": [
     {

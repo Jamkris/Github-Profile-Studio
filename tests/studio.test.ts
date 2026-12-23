@@ -39,6 +39,8 @@ describe("Profile config & theme rendering", () => {
     assert.ok(config.profile.username.length > 0);
     assert.ok(config.introduce.paragraphs.length > 0);
     assert.ok(config.timeline.items.length > 0);
+    assert.ok(config.activity.timeOfDay.morning >= 0);
+    assert.ok(config.activity.overview.totalStars >= 0);
     assert.ok(config.layout.width >= 600);
   });
 
@@ -61,6 +63,13 @@ describe("Profile config & theme rendering", () => {
           assert.ok(file.content.trimEnd().endsWith("</svg>"));
         }
       }
+      const activityDark = bundle.files.find(
+        (f) => f.filename === "activity-dark.svg"
+      );
+      assert.ok(activityDark?.content.includes("Morning"));
+      assert.ok(activityDark?.content.includes("Daytime"));
+      assert.ok(activityDark?.content.includes("Total Stars"));
+      assert.ok(activityDark?.content.includes("Total Commits"));
       const timelineDark = bundle.files.find(
         (f) => f.filename === "timeline-dark.svg"
       );

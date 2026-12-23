@@ -33,7 +33,7 @@ jobs:
 
       - name: Build SVG cards and README snippet
         env:
-          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN || secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
         run: yarn build
 
       - name: Commit updated dist assets

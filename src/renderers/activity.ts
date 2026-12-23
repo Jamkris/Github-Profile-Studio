@@ -1,11 +1,31 @@
 import type { ProfileConfig } from "../schema.js";
 import type { ThemeTokens } from "../themes/types.js";
-import {
-  escapeXml,
-  estimateTextWidth,
-  formatNumber,
-  renderSvgFrame,
-} from "../utils/svg.js";
+import { escapeXml, renderSvgFrame } from "../utils/svg.js";
+
+const MONO_FONT =
+  "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace";
+
+function renderWindowHeader(
+  id: string,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  title: string,
+  theme: ThemeTokens
+): string {
+  const cy = y + h / 2;
+  return [
+    `  <clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" /></clipPath>`,
+    `  <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${theme.surface}" clip-path="url(#${id})" />`,
+    `  <rect x="${x}" y="${y + h / 2}" width="${w}" height="${h / 2}" fill="${theme.surface}" />`,
+    `  <line x1="${x}" y1="${y + h}" x2="${x + w}" y2="${y + h}" stroke="${theme.border}" stroke-width="1" />`,
+    `  <circle cx="${x + 18}" cy="${cy}" r="5.5" fill="#FF5F57" />`,
+    `  <circle cx="${x + 36}" cy="${cy}" r="5.5" fill="#FEBC2E" />`,
+    `  <circle cx="${x + 54}" cy="${cy}" r="5.5" fill="#28C840" />`,
+    `  <text x="${x + w / 2}" y="${cy + 4.5}" text-anchor="middle" font-family="${escapeXml(MONO_FONT)}" font-size="12" fill="${theme.textMuted}">${escapeXml(title)}</text>`,
+  ].join("\n");
+}
 
 export function renderActivityCard(
   config: ProfileConfig,
@@ -14,117 +34,118 @@ export function renderActivityCard(
   const width = config.layout.width;
   const padX = 28;
   const innerWidth = width - padX * 2;
-  const { title, period, stats, languages, highlights } = config.activity;
+  const { title, activityTitle, overviewTitle, allCommits, timeOfDay, overview } =
+    config.activity;
+  const displayName = config.profile.displayName || config.profile.username;
 
-  const elements: string[] = [];
+  const leftTitle = activityTitle ?? `${displayName}'s Commit Activity`;
+  const rightTitle = overviewTitle ?? `${displayName}'s GitHub Overview`;
 
-  // Section header
-  let cursorY = 38;
-  elements.push(
-    `  <text x="${padX}" y="${cursorY}" font-size="15" font-weight="700" fill="${theme.text}">${escapeXml(title)}</text>`,
-    `  <text x="${width - padX}" y="${cursorY}" text-anchor="end" font-size="12" font-weight="500" fill="${theme.textSubtle}">${escapeXml(period)}</text>`
-  );
+  const gap = 14;
+  const winW = Math.floor((innerWidth - gap) / 2);
+  const winTop = 66;
+  const winHeaderH = 34;
+  const winBodyPadY = 16;
+  const winH = 196;
+  const bodyTop = winTop + winHeaderH + winBodyPadY;
+  const bodyH = winH - winHeaderH - winBodyPadY * 2;
 
-  // 4 KPI stat tiles
-  cursorY += 16;
-  const statItems = [
-    { label: "Commits", value: formatNumber(stats.commits) },
-    { label: "Pull Requests", value: formatNumber(stats.pullRequests) },
-    { label: "Issues", value: formatNumber(stats.issues) },
-    { label: "Current Streak", value: `${stats.streakDays}d` },
+  const leftX = padX;
+  const rightX = padX + winW + gap;
+
+  const elements: string[] = [
+    `  <text x="${padX}" y="38" font-size="15" font-weight="700" fill="${theme.text}">${escapeXml(title)}</text>`,
+    `  <line x1="${padX}" y1="50" x2="${width - padX}" y2="50" stroke="${theme.border}" stroke-width="1" />`,
   ];
 
-  const gap = 12;
-  const tileW = Math.floor((innerWidth - gap * (statItems.length - 1)) / statItems.length);
-  const tileH = 64;
-  const tileRadius = Math.min(theme.radius, 8);
+  // Left macOS window: Commit Activity
+  elements.push(
+    `  <rect x="${leftX}" y="${winTop}" width="${winW}" height="${winH}" rx="8" fill="${theme.bg}" stroke="${theme.border}" stroke-width="1" />`,
+    renderWindowHeader(
+      "win-activity-head",
+      leftX,
+      winTop,
+      winW,
+      winHeaderH,
+      leftTitle,
+      theme
+    )
+  );
 
-  statItems.forEach((item, index) => {
-    const x = padX + index * (tileW + gap);
+  const timeRows = [
+    { emoji: "🌞", label: "Morning", count: timeOfDay.morning },
+    { emoji: "🌆", label: "Daytime", count: timeOfDay.daytime },
+    { emoji: "🌃", label: "Evening", count: timeOfDay.evening },
+    { emoji: "🌙", label: "Night", count: timeOfDay.night },
+  ];
+  const totalTimeCommits = timeRows.reduce((sum, r) => sum + r.count, 0) || 1;
+
+  const barStartX = leftX + 188;
+  const pctRightX = leftX + winW - 14;
+  const barW = Math.max(60, pctRightX - 54 - barStartX);
+
+  timeRows.forEach((row, idx) => {
+    const pct = (row.count / totalTimeCommits) * 100;
+    const centerY = bodyTop + ((idx + 0.5) * bodyH) / timeRows.length;
+    const textY = centerY + 4;
+    const barY = centerY - 5;
+    const fillW =
+      row.count > 0 ? Math.max(6, Math.min(barW, (barW * pct) / 100)) : 0;
+
     elements.push(
-      `  <rect x="${x}" y="${cursorY}" width="${tileW}" height="${tileH}" rx="${tileRadius}" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1" />`,
-      `  <text x="${x + 14}" y="${cursorY + 28}" font-size="20" font-weight="700" fill="${theme.text}">${escapeXml(item.value)}</text>`,
-      `  <text x="${x + 14}" y="${cursorY + 48}" font-size="11.5" font-weight="500" fill="${theme.textMuted}">${escapeXml(item.label)}</text>`
+      `  <text x="${leftX + 14}" y="${textY}" font-family="${escapeXml(MONO_FONT)}" font-size="11.5" fill="${theme.text}">${escapeXml(`${row.emoji} ${row.label}`)}</text>`,
+      `  <text x="${barStartX - 10}" y="${textY}" text-anchor="end" font-family="${escapeXml(MONO_FONT)}" font-size="11" fill="${theme.textMuted}">${escapeXml(`${row.count.toLocaleString()} commits`)}</text>`,
+      `  <rect x="${barStartX}" y="${barY}" width="${barW}" height="9" rx="4.5" fill="${theme.barTrack}" />`,
+      fillW > 0
+        ? `  <rect x="${barStartX}" y="${barY}" width="${fillW}" height="9" rx="4.5" fill="${theme.accent}" />`
+        : "",
+      `  <text x="${pctRightX}" y="${textY}" text-anchor="end" font-family="${escapeXml(MONO_FONT)}" font-size="11.5" font-weight="600" fill="${theme.statusDot}">${pct.toFixed(1)}%</text>`
     );
   });
 
-  cursorY += tileH + 22;
+  // Right macOS window: GitHub Overview
+  elements.push(
+    `  <rect x="${rightX}" y="${winTop}" width="${winW}" height="${winH}" rx="8" fill="${theme.bg}" stroke="${theme.border}" stroke-width="1" />`,
+    renderWindowHeader(
+      "win-overview-head",
+      rightX,
+      winTop,
+      winW,
+      winHeaderH,
+      rightTitle,
+      theme
+    )
+  );
 
-  // Stacked language breakdown bar + legend
-  if (languages.length > 0) {
-    const total = languages.reduce((sum, lang) => sum + lang.percent, 0) || 100;
-    const barH = 10;
-    const barClipId = "lang-bar-clip";
+  const overviewRows = [
+    { emoji: "⭐", label: "Total Stars", value: overview.totalStars },
+    {
+      emoji: "➕",
+      label: allCommits ? "Total Commits" : "Past Year Commits",
+      value: overview.totalCommits,
+    },
+    { emoji: "🔀", label: "Total PRs", value: overview.totalPRs },
+    { emoji: "🚩", label: "Total Issues", value: overview.totalIssues },
+    { emoji: "📦", label: "Contributed to", value: overview.contributedTo },
+  ];
+
+  overviewRows.forEach((row, idx) => {
+    const centerY = bodyTop + ((idx + 0.5) * bodyH) / overviewRows.length;
+    const textY = centerY + 4;
 
     elements.push(
-      `  <text x="${padX}" y="${cursorY}" font-size="12" font-weight="600" fill="${theme.textMuted}">Top Languages</text>`
+      `  <text x="${rightX + 16}" y="${textY}" font-family="${escapeXml(MONO_FONT)}" font-size="12" fill="${theme.text}">${escapeXml(`${row.emoji}  ${row.label}`)}</text>`,
+      `  <text x="${rightX + winW - 18}" y="${textY}" text-anchor="end" font-family="${escapeXml(MONO_FONT)}" font-size="12" font-weight="600" fill="${theme.statusDot}">${escapeXml(row.value.toLocaleString())}</text>`
     );
-    cursorY += 10;
+  });
 
-    elements.push(
-      `  <clipPath id="${barClipId}"><rect x="${padX}" y="${cursorY}" width="${innerWidth}" height="${barH}" rx="5" /></clipPath>`,
-      `  <rect x="${padX}" y="${cursorY}" width="${innerWidth}" height="${barH}" rx="5" fill="${theme.barTrack}" />`
-    );
-
-    let barX = padX;
-    languages.forEach((lang, idx) => {
-      const isLast = idx === languages.length - 1;
-      const segW = isLast
-        ? padX + innerWidth - barX
-        : Math.max(4, Math.round((lang.percent / total) * innerWidth));
-      elements.push(
-        `  <rect x="${barX}" y="${cursorY}" width="${segW}" height="${barH}" fill="${lang.color}" clip-path="url(#${barClipId})" />`
-      );
-      barX += segW;
-    });
-
-    cursorY += barH + 18;
-
-    // Legend row (auto-wrapping)
-    let legendX = padX;
-    for (const lang of languages) {
-      const label = `${lang.name} ${lang.percent}%`;
-      const itemW = 14 + estimateTextWidth(label, 12) + 18;
-      if (legendX + itemW > width - padX && legendX > padX) {
-        legendX = padX;
-        cursorY += 20;
-      }
-      elements.push(
-        `  <circle cx="${legendX + 4}" cy="${cursorY - 4}" r="4" fill="${lang.color}" />`,
-        `  <text x="${legendX + 14}" y="${cursorY}" font-size="12" font-weight="500" fill="${theme.text}">${escapeXml(lang.name)}</text>`,
-        `  <text x="${legendX + 14 + estimateTextWidth(lang.name, 12, true) + 5}" y="${cursorY}" font-size="12" font-weight="400" fill="${theme.textSubtle}">${lang.percent}%</text>`
-      );
-      legendX += itemW;
-    }
-
-    cursorY += 16;
-  }
-
-  // Highlights / status summary rows
-  if (highlights.length > 0) {
-    cursorY += 6;
-    elements.push(
-      `  <line x1="${padX}" y1="${cursorY}" x2="${width - padX}" y2="${cursorY}" stroke="${theme.border}" stroke-width="1" />`
-    );
-    cursorY += 22;
-
-    for (const line of highlights) {
-      elements.push(
-        `  <circle cx="${padX + 4}" cy="${cursorY - 4}" r="2.5" fill="${theme.accent}" />`,
-        `  <text x="${padX + 16}" y="${cursorY}" font-size="12.5" font-weight="400" fill="${theme.textMuted}">${escapeXml(line)}</text>`
-      );
-      cursorY += 20;
-    }
-    cursorY += 6;
-  } else {
-    cursorY += 10;
-  }
+  const height = winTop + winH + 22;
 
   return renderSvgFrame({
     width,
-    height: cursorY,
+    height,
     title,
     theme,
-    body: elements.join("\n"),
+    body: elements.filter(Boolean).join("\n"),
   });
 }

@@ -81,27 +81,28 @@ export const profileConfigSchema = z.object({
     .object({
       enabled: z.boolean().default(true),
       sync: z.boolean().default(true),
-      days: z.number().int().min(7).max(365).default(30),
       title: z.string().default("Activity & Overview"),
-      period: z.string().default("Last 30 Days"),
-      stats: z
+      activityTitle: z.string().optional(),
+      overviewTitle: z.string().optional(),
+      timezone: z.string().default("Asia/Seoul"),
+      allCommits: z.boolean().default(true),
+      timeOfDay: z
         .object({
-          commits: z.number().min(0).default(0),
-          pullRequests: z.number().min(0).default(0),
-          issues: z.number().min(0).default(0),
-          streakDays: z.number().min(0).default(0),
+          morning: z.number().min(0).default(0),
+          daytime: z.number().min(0).default(0),
+          evening: z.number().min(0).default(0),
+          night: z.number().min(0).default(0),
         })
         .default({}),
-      languages: z
-        .array(
-          z.object({
-            name: z.string().min(1),
-            percent: z.number().min(0).max(100),
-            color: hexColorSchema,
-          })
-        )
-        .default([]),
-      highlights: z.array(z.string()).default([]),
+      overview: z
+        .object({
+          totalStars: z.number().min(0).default(0),
+          totalCommits: z.number().min(0).default(0),
+          totalPRs: z.number().min(0).default(0),
+          totalIssues: z.number().min(0).default(0),
+          contributedTo: z.number().min(0).default(0),
+        })
+        .default({}),
     })
     .default({}),
   techStack: z

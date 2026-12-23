@@ -6,7 +6,7 @@ async function main(): Promise<void> {
     args.has("--offline") ||
     args.has("--no-sync") ||
     process.env.GPS_OFFLINE === "1";
-  const token = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN;
+  const token = process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN;
 
   const result = await buildProfile({ token, offline });
 

@@ -88,33 +88,29 @@
       "properties": {
         "enabled": { "type": "boolean", "default": true },
         "sync": { "type": "boolean", "default": true },
-        "days": { "type": "integer", "minimum": 7, "maximum": 365, "default": 30 },
         "title": { "type": "string", "default": "Activity & Overview" },
-        "period": { "type": "string", "default": "Last 30 Days" },
-        "stats": {
+        "activityTitle": { "type": "string" },
+        "overviewTitle": { "type": "string" },
+        "timezone": { "type": "string", "default": "Asia/Seoul" },
+        "allCommits": { "type": "boolean", "default": true },
+        "timeOfDay": {
           "type": "object",
           "properties": {
-            "commits": { "type": "number", "minimum": 0 },
-            "pullRequests": { "type": "number", "minimum": 0 },
-            "issues": { "type": "number", "minimum": 0 },
-            "streakDays": { "type": "number", "minimum": 0 }
+            "morning": { "type": "number", "minimum": 0 },
+            "daytime": { "type": "number", "minimum": 0 },
+            "evening": { "type": "number", "minimum": 0 },
+            "night": { "type": "number", "minimum": 0 }
           }
         },
-        "languages": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["name", "percent", "color"],
-            "properties": {
-              "name": { "type": "string" },
-              "percent": { "type": "number", "minimum": 0, "maximum": 100 },
-              "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
-            }
+        "overview": {
+          "type": "object",
+          "properties": {
+            "totalStars": { "type": "number", "minimum": 0 },
+            "totalCommits": { "type": "number", "minimum": 0 },
+            "totalPRs": { "type": "number", "minimum": 0 },
+            "totalIssues": { "type": "number", "minimum": 0 },
+            "contributedTo": { "type": "number", "minimum": 0 }
           }
-        },
-        "highlights": {
-          "type": "array",
-          "items": { "type": "string" }
         }
       }
     },

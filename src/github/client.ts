@@ -1,92 +1,44 @@
 import type { ProfileConfig } from "../schema.js";
 import type {
   GitHubActivitySnapshot,
-  GitHubLanguageStat,
   GitHubRepoSnapshot,
+  TimeOfDayCommits,
 } from "./types.js";
 
 const GITHUB_GRAPHQL_ENDPOINT = "https://api.github.com/graphql";
 const GITHUB_REST_BASE = "https://api.github.com";
 
-const DAY_NAMES = [
-  "Sunday",
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-] as const;
+const USER_INFO_QUERY = `
+  query {
+    viewer {
+      login
+      id
+      name
+    }
+  }
+`;
 
-interface GraphQLContributionDay {
-  date: string;
-  contributionCount: number;
-  weekday: number;
-}
-
-interface GraphQLResponse {
-  data?: {
-    user?: {
-      contributionsCollection?: {
-        totalCommitContributions: number;
-        totalPullRequestContributions: number;
-        totalIssueContributions: number;
-        contributionCalendar?: {
-          weeks: Array<{
-            contributionDays: GraphQLContributionDay[];
-          }>;
-        };
-      };
-      repositories?: {
-        nodes: Array<{
-          languages?: {
-            edges: Array<{
-              size: number;
-              node: {
-                name: string;
-                color: string | null;
-              };
-            }>;
-          };
-        }>;
-      };
-    };
-  };
-  errors?: Array<{ message: string }>;
-}
-
-const ACTIVITY_QUERY = `
-  query ProfileStudioActivity($login: String!, $from: DateTime!, $to: DateTime!) {
-    user(login: $login) {
-      contributionsCollection(from: $from, to: $to) {
+const OVERVIEW_QUERY = `
+  query {
+    viewer {
+      name
+      login
+      contributionsCollection {
         totalCommitContributions
-        totalPullRequestContributions
-        totalIssueContributions
-        contributionCalendar {
-          weeks {
-            contributionDays {
-              date
-              contributionCount
-              weekday
-            }
-          }
-        }
       }
-      repositories(
-        first: 50
-        ownerAffiliations: OWNER
-        isFork: false
-        orderBy: { field: UPDATED_AT, direction: DESC }
-      ) {
+      repositoriesContributedTo(first: 1, contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) {
+        totalCount
+      }
+      pullRequests(first: 1) {
+        totalCount
+      }
+      issues(first: 1) {
+        totalCount
+      }
+      repositories(first: 100, ownerAffiliations: OWNER, isFork: false, orderBy: {direction: DESC, field: STARGAZERS}) {
         nodes {
-          languages(first: 8, orderBy: { field: SIZE, direction: DESC }) {
-            edges {
-              size
-              node {
-                name
-                color
-              }
-            }
+          stargazers {
+            totalCount
           }
         }
       }
@@ -94,97 +46,51 @@ const ACTIVITY_QUERY = `
   }
 `;
 
-function computeStreak(days: GraphQLContributionDay[]): number {
-  if (days.length === 0) return 0;
-  const sorted = [...days].sort((a, b) => a.date.localeCompare(b.date));
-  let streak = 0;
-
-  // Allow today to have 0 commits without breaking an active streak from yesterday
-  let idx = sorted.length - 1;
-  if (sorted[idx]?.contributionCount === 0 && idx > 0) {
-    idx -= 1;
-  }
-
-  for (; idx >= 0; idx -= 1) {
-    if (sorted[idx].contributionCount > 0) {
-      streak += 1;
-    } else {
-      break;
+function createContributedRepoQuery(username: string): string {
+  return `
+    query {
+      user(login: "${username}") {
+        repositoriesContributedTo(last: 100, includeUserRepositories: true) {
+          nodes {
+            isFork
+            name
+            owner {
+              login
+            }
+          }
+        }
+      }
     }
-  }
-  return streak;
+  `;
 }
 
-function computeMostActiveWeekday(days: GraphQLContributionDay[]): string | null {
-  const totals = new Array<number>(7).fill(0);
-  for (const day of days) {
-    if (day.weekday >= 0 && day.weekday < 7) {
-      totals[day.weekday] += day.contributionCount;
+function createCommitHistoryQuery(
+  id: string,
+  name: string,
+  owner: string
+): string {
+  return `
+    query {
+      repository(owner: "${owner}", name: "${name}") {
+        defaultBranchRef {
+          target {
+            ... on Commit {
+              history(first: 100, author: { id: "${id}" }) {
+                edges {
+                  node {
+                    committedDate
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
-  }
-  const maxVal = Math.max(...totals);
-  if (maxVal <= 0) return null;
-  const bestIdx = totals.indexOf(maxVal);
-  return DAY_NAMES[bestIdx] ?? null;
+  `;
 }
 
-function aggregateLanguages(
-  repos: NonNullable<
-    NonNullable<GraphQLResponse["data"]>["user"]
-  >["repositories"]
-): GitHubLanguageStat[] {
-  const totals = new Map<string, { size: number; color: string }>();
-
-  for (const repo of repos?.nodes ?? []) {
-    for (const edge of repo.languages?.edges ?? []) {
-      const name = edge.node.name;
-      const color = edge.node.color ?? "#8B949E";
-      const prev = totals.get(name);
-      totals.set(name, {
-        size: (prev?.size ?? 0) + edge.size,
-        color,
-      });
-    }
-  }
-
-  const grandTotal = Array.from(totals.values()).reduce(
-    (sum, item) => sum + item.size,
-    0
-  );
-  if (grandTotal <= 0) return [];
-
-  const top = Array.from(totals.entries())
-    .sort((a, b) => b[1].size - a[1].size)
-    .slice(0, 5);
-
-  const topTotal = top.reduce((sum, [, item]) => sum + item.size, 0);
-  const percentages = top.map(([name, item]) => ({
-    name,
-    color: item.color,
-    percent: Math.max(1, Math.round((item.size / topTotal) * 100)),
-  }));
-
-  // Normalize rounding drift so percentages sum cleanly to 100
-  const sum = percentages.reduce((acc, item) => acc + item.percent, 0);
-  if (percentages.length > 0 && sum !== 100) {
-    percentages[0].percent = Math.max(1, percentages[0].percent + (100 - sum));
-  }
-
-  return percentages;
-}
-
-export async function fetchGitHubActivity(
-  username: string,
-  days: number,
-  token?: string
-): Promise<GitHubActivitySnapshot | null> {
-  if (!token) {
-    return null;
-  }
-
-  const to = new Date();
-  const from = new Date(to.getTime() - days * 24 * 60 * 60 * 1000);
-
+async function graphqlRequest<T>(query: string, token: string): Promise<T> {
   const response = await fetch(GITHUB_GRAPHQL_ENDPOINT, {
     method: "POST",
     headers: {
@@ -192,54 +98,172 @@ export async function fetchGitHubActivity(
       "Content-Type": "application/json",
       "User-Agent": "Github-Profile-Studio",
     },
-    body: JSON.stringify({
-      query: ACTIVITY_QUERY,
-      variables: {
-        login: username,
-        from: from.toISOString(),
-        to: to.toISOString(),
-      },
-    }),
+    body: JSON.stringify({ query }),
   });
 
   if (!response.ok) {
     throw new Error(`GitHub GraphQL error (${response.status})`);
   }
 
-  const payload = (await response.json()) as GraphQLResponse;
+  const payload = (await response.json()) as {
+    data?: T;
+    errors?: Array<{ message: string }>;
+  };
+
   if (payload.errors && payload.errors.length > 0) {
     throw new Error(payload.errors.map((e) => e.message).join("; "));
   }
 
-  const user = payload.data?.user;
-  const collection = user?.contributionsCollection;
-  if (!collection) return null;
-
-  const allDays = (collection.contributionCalendar?.weeks ?? []).flatMap(
-    (w) => w.contributionDays
-  );
-  const streakDays = computeStreak(allDays);
-  const activeWeekday = computeMostActiveWeekday(allDays);
-  const languages = aggregateLanguages(user?.repositories);
-
-  const highlights: string[] = [];
-  if (activeWeekday) {
-    highlights.push(`Most active day: ${activeWeekday}`);
+  if (!payload.data) {
+    throw new Error("GitHub GraphQL returned empty data");
   }
-  const activeDaysCount = allDays.filter((d) => d.contributionCount > 0).length;
-  if (allDays.length > 0) {
-    highlights.push(
-      `Active on ${activeDaysCount} of the last ${allDays.length} days`
-    );
+
+  return payload.data;
+}
+
+async function fetchTotalCommitsCount(
+  login: string,
+  token: string
+): Promise<number> {
+  const res = await fetch(
+    `${GITHUB_REST_BASE}/search/commits?q=author:${encodeURIComponent(login)}`,
+    {
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/vnd.github.cloak-preview",
+        Authorization: `Bearer ${token}`,
+        "User-Agent": "Github-Profile-Studio",
+      },
+    }
+  );
+  if (!res.ok) return 0;
+  const data = (await res.json()) as { total_count?: number };
+  return data.total_count ?? 0;
+}
+
+interface ViewerInfoResponse {
+  viewer: { login: string; id: string; name: string | null };
+}
+
+interface ContributedReposResponse {
+  user: {
+    repositoriesContributedTo: {
+      nodes: Array<{
+        isFork: boolean;
+        name: string;
+        owner: { login: string };
+      }>;
+    };
+  };
+}
+
+interface CommitHistoryResponse {
+  repository?: {
+    defaultBranchRef?: {
+      target?: {
+        history?: {
+          edges?: Array<{ node: { committedDate: string } }>;
+        };
+      };
+    };
+  };
+}
+
+interface OverviewResponse {
+  viewer: {
+    name: string | null;
+    login: string;
+    contributionsCollection: { totalCommitContributions: number };
+    repositoriesContributedTo: { totalCount: number };
+    pullRequests: { totalCount: number };
+    issues: { totalCount: number };
+    repositories: {
+      nodes: Array<{ stargazers: { totalCount: number } }>;
+    };
+  };
+}
+
+export async function fetchGitHubActivity(
+  options: { timezone: string; allCommits: boolean },
+  token?: string
+): Promise<GitHubActivitySnapshot | null> {
+  if (!token) {
+    return null;
+  }
+
+  const [viewerData, overviewData] = await Promise.all([
+    graphqlRequest<ViewerInfoResponse>(USER_INFO_QUERY, token),
+    graphqlRequest<OverviewResponse>(OVERVIEW_QUERY, token),
+  ]);
+
+  const { login, id } = viewerData.viewer;
+
+  // Time-of-day commit breakdown (Morning / Daytime / Evening / Night)
+  const repoData = await graphqlRequest<ContributedReposResponse>(
+    createContributedRepoQuery(login),
+    token
+  );
+  const repos = repoData.user.repositoriesContributedTo.nodes.filter(
+    (r) => !r.isFork
+  );
+
+  const commitResponses = await Promise.all(
+    repos.map((repo) =>
+      graphqlRequest<CommitHistoryResponse>(
+        createCommitHistoryQuery(id, repo.name, repo.owner.login),
+        token
+      ).catch(() => null)
+    )
+  );
+
+  const timeOfDay: TimeOfDayCommits = {
+    morning: 0,
+    daytime: 0,
+    evening: 0,
+    night: 0,
+  };
+
+  for (const res of commitResponses) {
+    const edges =
+      res?.repository?.defaultBranchRef?.target?.history?.edges ?? [];
+    for (const edge of edges) {
+      const hourStr = new Date(edge.node.committedDate)
+        .toLocaleTimeString("en-US", {
+          hour12: false,
+          timeZone: options.timezone,
+        })
+        .split(":")[0];
+      const hour = Number.parseInt(hourStr ?? "0", 10);
+
+      if (hour >= 6 && hour < 12) timeOfDay.morning += 1;
+      else if (hour >= 12 && hour < 18) timeOfDay.daytime += 1;
+      else if (hour >= 18 && hour < 24) timeOfDay.evening += 1;
+      else timeOfDay.night += 1;
+    }
+  }
+
+  // Overview stats
+  const viewer = overviewData.viewer;
+  const totalStars = viewer.repositories.nodes.reduce(
+    (sum, repo) => sum + repo.stargazers.totalCount,
+    0
+  );
+
+  let totalCommits = viewer.contributionsCollection.totalCommitContributions;
+  if (options.allCommits) {
+    const allCount = await fetchTotalCommitsCount(viewer.login, token);
+    if (allCount > 0) totalCommits = allCount;
   }
 
   return {
-    commits: collection.totalCommitContributions,
-    pullRequests: collection.totalPullRequestContributions,
-    issues: collection.totalIssueContributions,
-    streakDays,
-    languages,
-    highlights,
+    timeOfDay,
+    overview: {
+      totalStars,
+      totalCommits,
+      totalPRs: viewer.pullRequests.totalCount,
+      totalIssues: viewer.issues.totalCount,
+      contributedTo: viewer.repositoriesContributedTo.totalCount,
+    },
   };
 }
 
@@ -351,7 +375,11 @@ export async function fetchGitHubRepo(
 export async function enrichConfigWithGitHub(
   config: ProfileConfig,
   options: { token?: string; offline?: boolean }
-): Promise<{ config: ProfileConfig; syncedActivity: boolean; syncedProjects: number }> {
+): Promise<{
+  config: ProfileConfig;
+  syncedActivity: boolean;
+  syncedProjects: number;
+}> {
   if (options.offline) {
     return { config, syncedActivity: false, syncedProjects: 0 };
   }
@@ -362,33 +390,28 @@ export async function enrichConfigWithGitHub(
   if (config.activity.enabled && config.activity.sync) {
     try {
       const snapshot = await fetchGitHubActivity(
-        config.profile.username,
-        config.activity.days,
+        {
+          timezone: config.activity.timezone,
+          allCommits: config.activity.allCommits,
+        },
         options.token
       );
       if (snapshot) {
+        const hasCommits =
+          snapshot.timeOfDay.morning +
+            snapshot.timeOfDay.daytime +
+            snapshot.timeOfDay.evening +
+            snapshot.timeOfDay.night >
+          0;
         nextActivity = {
           ...nextActivity,
-          period: `Last ${config.activity.days} Days`,
-          stats: {
-            commits: snapshot.commits,
-            pullRequests: snapshot.pullRequests,
-            issues: snapshot.issues,
-            streakDays: snapshot.streakDays,
-          },
-          languages:
-            snapshot.languages.length > 0
-              ? snapshot.languages
-              : nextActivity.languages,
-          highlights:
-            nextActivity.highlights.length > 0
-              ? nextActivity.highlights
-              : snapshot.highlights,
+          timeOfDay: hasCommits ? snapshot.timeOfDay : nextActivity.timeOfDay,
+          overview: snapshot.overview,
         };
         syncedActivity = true;
       } else {
         console.warn(
-          "[Github-Profile-Studio] GITHUB_TOKEN not set; using activity values from config.json."
+          "[Github-Profile-Studio] GH_TOKEN/GITHUB_TOKEN not set; using activity & overview values from config.json."
         );
       }
     } catch (error) {

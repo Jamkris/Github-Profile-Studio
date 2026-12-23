@@ -4,13 +4,24 @@ export interface GitHubLanguageStat {
   color: string;
 }
 
+export interface TimeOfDayCommits {
+  morning: number;
+  daytime: number;
+  evening: number;
+  night: number;
+}
+
+export interface GitHubOverviewStats {
+  totalStars: number;
+  totalCommits: number;
+  totalPRs: number;
+  totalIssues: number;
+  contributedTo: number;
+}
+
 export interface GitHubActivitySnapshot {
-  commits: number;
-  pullRequests: number;
-  issues: number;
-  streakDays: number;
-  languages: GitHubLanguageStat[];
-  highlights: string[];
+  timeOfDay: TimeOfDayCommits;
+  overview: GitHubOverviewStats;
 }
 
 export interface GitHubRepoSnapshot {
