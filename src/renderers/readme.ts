@@ -1,10 +1,12 @@
 import type { ProfileConfig, SectionKey } from "../schema.js";
+import { toProjectSlug } from "./projects.js";
 
 interface PictureBlockOptions {
   rawBase: string;
   name: string;
   alt: string;
   href?: string;
+  width?: string;
 }
 
 function buildPictureBlock({
@@ -12,6 +14,7 @@ function buildPictureBlock({
   name,
   alt,
   href,
+  width = "100%",
 }: PictureBlockOptions): string {
   const darkSrc = `${rawBase}/${name}-dark.svg`;
   const lightSrc = `${rawBase}/${name}-light.svg`;
@@ -20,7 +23,7 @@ function buildPictureBlock({
     `<picture>`,
     `  <source media="(prefers-color-scheme: dark)" srcset="${darkSrc}" />`,
     `  <source media="(prefers-color-scheme: light)" srcset="${lightSrc}" />`,
-    `  <img alt="${alt}" src="${lightSrc}" width="100%" />`,
+    `  <img alt="${alt}" src="${lightSrc}" width="${width}" />`,
     `</picture>`,
   ].join("\n");
 
@@ -28,6 +31,28 @@ function buildPictureBlock({
     return `<a href="${href}">\n${picture}\n</a>`;
   }
   return picture;
+}
+
+function buildProjectsGrid(config: ProfileConfig, rawBase: string): string {
+  const rows: string[] = ["### Featured Projects", ""];
+
+  for (let i = 0; i < config.projects.length; i += 2) {
+    const pair = config.projects.slice(i, i + 2);
+    const items = pair.map((project, offset) => {
+      const slug = toProjectSlug(project.name, i + offset);
+      return buildPictureBlock({
+        rawBase,
+        name: `project/${slug}`,
+        alt: project.name,
+        href: project.url,
+        width: "49%",
+      });
+    });
+
+    rows.push(`<p>\n${items.join("\n")}\n</p>`, "");
+  }
+
+  return rows.join("\n").trimEnd();
 }
 
 export function renderReadmeSnippet(
@@ -49,7 +74,10 @@ export function renderReadmeSnippet(
     "",
   ];
 
-  const sectionMeta: Record<SectionKey, { alt: string; href?: string }> = {
+  const sectionMeta: Record<
+    Exclude<SectionKey, "projects">,
+    { alt: string; href?: string }
+  > = {
     header: {
       alt: `${config.profile.displayName} Profile Header`,
       href: config.links[0]?.url,
@@ -66,13 +94,16 @@ export function renderReadmeSnippet(
     stack: {
       alt: "Tech Stack",
     },
-    projects: {
-      alt: "Featured Projects",
-    },
   };
 
   for (const section of config.layout.order) {
     if (!renderedSections.has(section)) continue;
+
+    if (section === "projects") {
+      blocks.push(buildProjectsGrid(config, rawBase), "");
+      continue;
+    }
+
     const meta = sectionMeta[section];
     blocks.push(
       buildPictureBlock({

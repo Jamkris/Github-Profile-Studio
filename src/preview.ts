@@ -3,6 +3,7 @@ import { watch } from "node:fs";
 import path from "node:path";
 import { loadConfig, themePresetSchema, type ThemePreset } from "./schema.js";
 import { renderProfileBundle } from "./build.js";
+import { toProjectSlug } from "./renderers/projects.js";
 
 const PORT = Number(process.env.PORT ?? 4173);
 const ROOT_DIR = process.cwd();
@@ -28,7 +29,7 @@ function escapeHtml(text: string): string {
 function buildPreviewHtml(
   preset: ThemePreset,
   mode: "light" | "dark",
-  cards: Array<{ section: string; svg: string }>,
+  blocksHtml: string,
   snippet: string
 ): string {
   const isDark = mode === "dark";
@@ -44,9 +45,6 @@ function buildPreviewHtml(
   }).join("");
 
   const nextMode = isDark ? "light" : "dark";
-  const cardsHtml = cards
-    .map((c) => `<div class="card-wrap">${c.svg}</div>`)
-    .join("\n");
 
   return `<!doctype html>
 <html lang="en">
@@ -95,6 +93,14 @@ function buildPreviewHtml(
     }
     .stack { display: flex; flex-direction: column; gap: 16px; }
     .card-wrap svg { width: 100%; height: auto; display: block; }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .projects-grid a { display: block; text-decoration: none; transition: transform 0.12s ease; }
+    .projects-grid a:hover { transform: translateY(-2px); }
+    .projects-grid svg { width: 100%; height: auto; display: block; }
     .snippet-box {
       margin-top: 28px;
       padding: 16px;
@@ -133,7 +139,7 @@ function buildPreviewHtml(
       </div>
     </div>
     <div class="stack">
-      ${cardsHtml}
+      ${blocksHtml}
     </div>
     <div class="snippet-box">
       <div class="snippet-head">
@@ -184,14 +190,28 @@ const server = http.createServer(async (req, res) => {
 
     const bundle = renderProfileBundle(config, preset);
     const fileMap = new Map(bundle.files.map((f) => [f.filename, f.content]));
-    const cards = bundle.renderedSections
-      .map((section) => ({
-        section,
-        svg: fileMap.get(`${section}-${mode}.svg`) ?? "",
-      }))
-      .filter((c) => Boolean(c.svg));
 
-    const html = buildPreviewHtml(preset, mode, cards, bundle.snippet);
+    const blocksHtml = bundle.renderedSections
+      .map((section) => {
+        if (section === "projects") {
+          const cards = config.projects
+            .map((project, idx) => {
+              const slug = toProjectSlug(project.name, idx);
+              const svg = fileMap.get(`project/${slug}-${mode}.svg`) ?? "";
+              if (!svg) return "";
+              return `<a href="${escapeHtml(project.url)}" target="_blank" rel="noreferrer">${svg}</a>`;
+            })
+            .filter(Boolean)
+            .join("\n");
+          return `<div class="projects-grid">${cards}</div>`;
+        }
+        const svg = fileMap.get(`${section}-${mode}.svg`) ?? "";
+        return svg ? `<div class="card-wrap">${svg}</div>` : "";
+      })
+      .filter(Boolean)
+      .join("\n");
+
+    const html = buildPreviewHtml(preset, mode, blocksHtml, bundle.snippet);
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
     res.end(html);
   } catch (error) {

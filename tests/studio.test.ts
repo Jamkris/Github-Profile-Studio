@@ -56,7 +56,8 @@ describe("Profile config & theme rendering", () => {
       const config = await loadConfig(CONFIG_PATH);
       const bundle = renderProfileBundle(config, preset);
 
-      assert.equal(bundle.files.length, 13);
+      // 5 single sections * 2 modes + 3 individual project cards * 2 modes + README-SNIPPET.md = 17
+      assert.equal(bundle.files.length, 17);
       for (const file of bundle.files) {
         if (file.filename.endsWith(".svg")) {
           assert.ok(file.content.startsWith("<svg "));
@@ -70,19 +71,30 @@ describe("Profile config & theme rendering", () => {
       assert.ok(activityDark?.content.includes("Daytime"));
       assert.ok(activityDark?.content.includes("Total Stars"));
       assert.ok(activityDark?.content.includes("Total Commits"));
+
       const timelineDark = bundle.files.find(
         (f) => f.filename === "timeline-dark.svg"
       );
       assert.ok(timelineDark?.content.includes("@missgoAuctionTeam"));
-      const projectsDark = bundle.files.find(
-        (f) => f.filename === "projects-dark.svg"
+
+      const projectDark = bundle.files.find(
+        (f) => f.filename === "project/everything-gemini-code-dark.svg"
       );
-      assert.ok(projectsDark?.content.includes(">stars<"));
-      assert.ok(projectsDark?.content.includes(">forks<"));
-      assert.ok(projectsDark?.content.includes(">release<"));
-      assert.ok(projectsDark?.content.includes("v1.3.15"));
+      assert.ok(projectDark?.content.includes(">stars<"));
+      assert.ok(projectDark?.content.includes(">forks<"));
+      assert.ok(projectDark?.content.includes(">release<"));
+      assert.ok(projectDark?.content.includes("v1.3.15"));
+
       assert.ok(bundle.snippet.includes("introduce-dark.svg"));
       assert.ok(bundle.snippet.includes("timeline-dark.svg"));
+      assert.ok(
+        bundle.snippet.includes("dist/project/everything-gemini-code-dark.svg")
+      );
+      assert.ok(
+        bundle.snippet.includes(
+          '<a href="https://github.com/Jamkris/everything-gemini-code">'
+        )
+      );
       assert.ok(bundle.snippet.includes("<picture>"));
       assert.ok(bundle.snippet.includes("prefers-color-scheme: dark"));
     });

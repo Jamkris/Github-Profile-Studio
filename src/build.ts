@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import {
   loadConfig,
@@ -13,7 +13,7 @@ import { renderIntroduceCard } from "./renderers/introduce.js";
 import { renderTimelineCard } from "./renderers/timeline.js";
 import { renderActivityCard } from "./renderers/activity.js";
 import { renderStackCard } from "./renderers/stack.js";
-import { renderProjectsCard } from "./renderers/projects.js";
+import { renderProjectCard, toProjectSlug } from "./renderers/projects.js";
 import { renderReadmeSnippet } from "./renderers/readme.js";
 
 export interface GeneratedFile {
@@ -34,6 +34,7 @@ export function renderProfileBundle(
   const themes = resolveThemes(config.theme, presetOverride);
   const renderedSections = new Set<SectionKey>();
   const files: GeneratedFile[] = [];
+  const projectCardWidth = Math.floor((config.layout.width - 14) / 2);
 
   for (const mode of ["light", "dark"] as const) {
     const theme = themes[mode];
@@ -77,9 +78,12 @@ export function renderProfileBundle(
     }
 
     if (config.projects.length > 0) {
-      files.push({
-        filename: `projects-${mode}.svg`,
-        content: renderProjectsCard(config, theme),
+      config.projects.forEach((project, idx) => {
+        const slug = toProjectSlug(project.name, idx);
+        files.push({
+          filename: `project/${slug}-${mode}.svg`,
+          content: renderProjectCard(project, theme, projectCardWidth),
+        });
       });
       renderedSections.add("projects");
     }
@@ -121,6 +125,7 @@ export async function buildProfile(
   const rootDir = options.rootDir ?? process.cwd();
   const configPath = path.join(rootDir, "config.json");
   const distDir = path.join(rootDir, "dist");
+  const projectDistDir = path.join(distDir, "project");
 
   const rawConfig = await loadConfig(configPath);
   const { config, syncedActivity, syncedProjects } =
@@ -131,11 +136,20 @@ export async function buildProfile(
 
   const bundle = renderProfileBundle(config);
 
+  // Clean old combined projects SVGs and refresh dist/project/
   await mkdir(distDir, { recursive: true });
+  await Promise.all([
+    rm(path.join(distDir, "projects-light.svg"), { force: true }),
+    rm(path.join(distDir, "projects-dark.svg"), { force: true }),
+    rm(projectDistDir, { recursive: true, force: true }),
+  ]);
+
   await Promise.all(
-    bundle.files.map(({ filename, content }) =>
-      writeFile(path.join(distDir, filename), content, "utf-8")
-    )
+    bundle.files.map(async ({ filename, content }) => {
+      const target = path.join(distDir, filename);
+      await mkdir(path.dirname(target), { recursive: true });
+      await writeFile(target, content, "utf-8");
+    })
   );
 
   return {

@@ -8,6 +8,8 @@ import {
   wrapText,
 } from "../utils/svg.js";
 
+export type ProjectItem = ProfileConfig["projects"][number];
+
 interface SplitBadgeOptions {
   id: string;
   x: number;
@@ -46,110 +48,96 @@ function renderSplitBadge({
   return { svg, width: totalW };
 }
 
-export function renderProjectsCard(
-  config: ProfileConfig,
-  theme: ThemeTokens
+export function toProjectSlug(name: string, index: number): string {
+  const slug = name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return slug || `project-${index}`;
+}
+
+export function renderProjectCard(
+  project: ProjectItem,
+  theme: ThemeTokens,
+  cardWidth = 412
 ): string {
-  const width = config.layout.width;
-  const padX = 28;
-  const innerWidth = width - padX * 2;
-  const gap = 14;
-  const cols = 2;
-  const cardW = Math.floor((innerWidth - gap) / cols);
   const cardH = 122;
-  const cardRadius = Math.min(theme.radius, 8);
+  const padX = 18;
   const labelBg = theme.mode === "dark" ? "#4B525D" : "#57606A";
-
   const elements: string[] = [];
-  let cursorY = 38;
 
+  // Title
   elements.push(
-    `  <text x="${padX}" y="${cursorY}" font-size="15" font-weight="700" fill="${theme.text}">Featured Projects</text>`
+    `  <text x="${padX}" y="30" font-size="15" font-weight="700" fill="${theme.accent}">${escapeXml(project.name)}</text>`
   );
-  cursorY += 16;
 
-  config.projects.forEach((project, idx) => {
-    const col = idx % cols;
-    const row = Math.floor(idx / cols);
-    const x = padX + col * (cardW + gap);
-    const y = cursorY + row * (cardH + gap);
-
+  // Optional right-aligned language indicator
+  if (project.language) {
+    const dotColor = project.languageColor ?? theme.accent;
+    const langW = estimateTextWidth(project.language, 11.5, true);
+    const langX = cardWidth - padX;
     elements.push(
-      `  <rect x="${x}" y="${y}" width="${cardW}" height="${cardH}" rx="${cardRadius}" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1" />`,
-      `  <text x="${x + 16}" y="${y + 26}" font-size="14" font-weight="700" fill="${theme.accent}">${escapeXml(project.name)}</text>`
+      `  <circle cx="${langX - langW - 9}" cy="25.5" r="3.5" fill="${dotColor}" />`,
+      `  <text x="${langX}" y="29" text-anchor="end" font-size="11.5" font-weight="500" fill="${theme.textSubtle}">${escapeXml(project.language)}</text>`
     );
+  }
 
-    // Optional right-aligned language indicator on title row
-    if (project.language) {
-      const dotColor = project.languageColor ?? theme.accent;
-      const langW = estimateTextWidth(project.language, 11, true);
-      const langX = x + cardW - 16;
-      elements.push(
-        `  <circle cx="${langX - langW - 9}" cy="${y + 21.5}" r="3.5" fill="${dotColor}" />`,
-        `  <text x="${langX}" y="${y + 25}" text-anchor="end" font-size="11" font-weight="500" fill="${theme.textSubtle}">${escapeXml(project.language)}</text>`
-      );
-    }
-
-    // Description (up to 2 lines)
-    const descLines = wrapText(project.description, cardW - 32, 12.5, 2);
-    descLines.forEach((line, lineIdx) => {
-      elements.push(
-        `  <text x="${x + 16}" y="${y + 48 + lineIdx * 18}" font-size="12.5" font-weight="400" fill="${theme.textMuted}">${escapeXml(line)}</text>`
-      );
-    });
-
-    // Bottom split badges: stars, forks, release
-    const badgeY = y + cardH - 32;
-    let badgeX = x + 16;
-    const badgeGap = 6;
-
-    const starsBadge = renderSplitBadge({
-      id: `proj-stars-${idx}`,
-      x: badgeX,
-      y: badgeY,
-      label: "stars",
-      value: formatNumber(project.stars),
-      labelBg,
-      valueBg: "#E59819",
-    });
-    elements.push(starsBadge.svg);
-    badgeX += starsBadge.width + badgeGap;
-
-    if (project.showForks && project.forks !== undefined) {
-      const forksBadge = renderSplitBadge({
-        id: `proj-forks-${idx}`,
-        x: badgeX,
-        y: badgeY,
-        label: "forks",
-        value: formatNumber(project.forks),
-        labelBg,
-        valueBg: "#4C8BF5",
-      });
-      elements.push(forksBadge.svg);
-      badgeX += forksBadge.width + badgeGap;
-    }
-
-    if (project.release) {
-      const releaseBadge = renderSplitBadge({
-        id: `proj-rel-${idx}`,
-        x: badgeX,
-        y: badgeY,
-        label: "release",
-        value: project.release,
-        labelBg,
-        valueBg: "#2EA87E",
-      });
-      elements.push(releaseBadge.svg);
-    }
+  // Description (up to 2 lines)
+  const descLines = wrapText(project.description, cardWidth - padX * 2, 12.5, 2);
+  descLines.forEach((line, lineIdx) => {
+    elements.push(
+      `  <text x="${padX}" y="${53 + lineIdx * 18}" font-size="12.5" font-weight="400" fill="${theme.textMuted}">${escapeXml(line)}</text>`
+    );
   });
 
-  const rows = Math.ceil(config.projects.length / cols);
-  const height = cursorY + rows * cardH + Math.max(0, rows - 1) * gap + 24;
+  // Bottom split badges: stars, forks, release
+  const badgeY = cardH - 32;
+  let badgeX = padX;
+  const badgeGap = 6;
+
+  const starsBadge = renderSplitBadge({
+    id: "badge-stars",
+    x: badgeX,
+    y: badgeY,
+    label: "stars",
+    value: formatNumber(project.stars),
+    labelBg,
+    valueBg: "#E59819",
+  });
+  elements.push(starsBadge.svg);
+  badgeX += starsBadge.width + badgeGap;
+
+  if (project.showForks && project.forks !== undefined) {
+    const forksBadge = renderSplitBadge({
+      id: "badge-forks",
+      x: badgeX,
+      y: badgeY,
+      label: "forks",
+      value: formatNumber(project.forks),
+      labelBg,
+      valueBg: "#4C8BF5",
+    });
+    elements.push(forksBadge.svg);
+    badgeX += forksBadge.width + badgeGap;
+  }
+
+  if (project.release) {
+    const releaseBadge = renderSplitBadge({
+      id: "badge-release",
+      x: badgeX,
+      y: badgeY,
+      label: "release",
+      value: project.release,
+      labelBg,
+      valueBg: "#2EA87E",
+    });
+    elements.push(releaseBadge.svg);
+  }
 
   return renderSvgFrame({
-    width,
-    height,
-    title: "Featured Projects",
+    width: cardWidth,
+    height: cardH,
+    title: project.name,
     theme,
     body: elements.join("\n"),
   });
