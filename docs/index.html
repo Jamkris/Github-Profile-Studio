@@ -663,8 +663,7 @@
         el.push(`<rect x="${x}" y="${py}" width="${cw}" height="${ch}" rx="${cr}" fill="${t.surface}" stroke="${t.border}" />`);
         el.push(`<text x="${x + 16}" y="${py + 26}" font-size="14" font-weight="700" fill="${t.accent}">${esc(p.name)}</text>`);
         if (p.language) {
-          const langW = estWidth(p.language, 11, true), lx = x + cw - 16;
-          el.push(`<circle cx="${lx - langW - 9}" cy="${py + 21.5}" r="3.5" fill="${t.accent}" />`);
+          const lx = x + cw - 16;
           el.push(`<text x="${lx}" y="${py + 25}" text-anchor="end" font-size="11" font-weight="500" fill="${t.textSubtle}">${esc(p.language)}</text>`);
         }
         wrap(p.description, cw - 32, 12.5, 2).forEach((line, li) => {

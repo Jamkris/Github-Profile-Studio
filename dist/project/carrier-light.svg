@@ -3,29 +3,20 @@
   <rect x="0" y="0" width="413" height="94" rx="12" fill="#FFFFFF" />
   <g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
   <text x="0" y="15" font-size="15" font-weight="700" fill="#2F81F7">Carrier</text>
-  <circle cx="326" cy="10.5" r="3.5" fill="#2F81F7" />
-  <text x="401" y="14" text-anchor="end" font-size="11.5" font-weight="500" fill="#6E7781">TypeScript</text>
   <text x="0" y="38" font-size="12.5" font-weight="400" fill="#59636E">오늘의 작은 계획이 내일의 큰 꿈으로</text>
-  <clipPath id="badge-stars"><rect x="0" y="72" width="66" height="20" rx="4" /></clipPath>
+  <clipPath id="badge-stars"><rect x="0" y="72" width="73" height="20" rx="4" /></clipPath>
   <g clip-path="url(#badge-stars)">
     <rect x="0" y="72" width="45" height="20" fill="#57606A" />
-    <rect x="45" y="72" width="21" height="20" fill="#E59819" />
+    <rect x="45" y="72" width="28" height="20" fill="#E59819" />
     <text x="22.5" y="85.5" text-anchor="middle" font-size="11" font-weight="500" fill="#FFFFFF">stars</text>
-    <text x="55.5" y="85.5" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">3</text>
+    <text x="59" y="85.5" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">10</text>
   </g>
-  <clipPath id="badge-forks"><rect x="72" y="72" width="66" height="20" rx="4" /></clipPath>
+  <clipPath id="badge-forks"><rect x="79" y="72" width="66" height="20" rx="4" /></clipPath>
   <g clip-path="url(#badge-forks)">
-    <rect x="72" y="72" width="45" height="20" fill="#57606A" />
-    <rect x="117" y="72" width="21" height="20" fill="#4C8BF5" />
-    <text x="94.5" y="85.5" text-anchor="middle" font-size="11" font-weight="500" fill="#FFFFFF">forks</text>
-    <text x="127.5" y="85.5" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">1</text>
-  </g>
-  <clipPath id="badge-release"><rect x="144" y="72" width="97" height="20" rx="4" /></clipPath>
-  <g clip-path="url(#badge-release)">
-    <rect x="144" y="72" width="55" height="20" fill="#57606A" />
-    <rect x="199" y="72" width="42" height="20" fill="#2EA87E" />
-    <text x="171.5" y="85.5" text-anchor="middle" font-size="11" font-weight="500" fill="#FFFFFF">release</text>
-    <text x="220" y="85.5" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">2.0.7</text>
+    <rect x="79" y="72" width="45" height="20" fill="#57606A" />
+    <rect x="124" y="72" width="21" height="20" fill="#4C8BF5" />
+    <text x="101.5" y="85.5" text-anchor="middle" font-size="11" font-weight="500" fill="#FFFFFF">forks</text>
+    <text x="134.5" y="85.5" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">0</text>
   </g>
   </g>
 </svg>

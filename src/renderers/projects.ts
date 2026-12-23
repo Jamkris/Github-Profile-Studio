@@ -76,10 +76,8 @@ export function renderProjectCard(
 
   // Optional right-aligned language indicator
   if (project.language) {
-    const langW = estimateTextWidth(project.language, 11.5, true);
     const langX = cardWidth - padRight;
     elements.push(
-      `  <circle cx="${langX - langW - 9}" cy="${titleY - 4.5}" r="3.5" fill="${theme.accent}" />`,
       `  <text x="${langX}" y="${titleY - 1}" text-anchor="end" font-size="11.5" font-weight="500" fill="${theme.textSubtle}">${escapeXml(project.language)}</text>`
     );
   }
