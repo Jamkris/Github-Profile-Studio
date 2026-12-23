@@ -32,7 +32,7 @@
 	},
 	"timeline": {
 		"enabled": true,
-		"title": "Activity",
+		"title": "TimeLine",
 		"items": [
 			{
 				"period": "2026.09~Now",
@@ -96,6 +96,7 @@
 		{
 			"name": "Bastion",
 			"description": "Self-hosted fail2ban & nftables security dashboard",
+			"status": "ongoing",
 			"language": "TypeScript",
 			"stars": 97,
 			"forks": 25,
@@ -105,6 +106,7 @@
 		{
 			"name": "Github-Profile-Studio",
 			"description": "A tool to generate a GitHub profile README with a simple configuration.",
+			"status": "ongoing",
 			"language": "TypeScript",
 			"stars": 97,
 			"forks": 25,
@@ -112,17 +114,9 @@
 			"url": "https://github.com/Jamkris/Github-Profile-Studio"
 		},
 		{
-			"name": "Github-Gist-Status",
-			"description": "A status indicator for your GitHub Gists.",
-			"language": "TypeScript",
-			"stars": 97,
-			"forks": 25,
-			"release": "v1.3.15",
-			"url": "https://github.com/Jamkris/Github-Gist-Status"
-		},
-		{
 			"name": "Everything-Gemini-Code",
 			"description": "A harness engineering toolkit for Gemini CLI & Antigravity workflows.",
+			"status": "ongoing",
 			"language": "TypeScript",
 			"stars": 97,
 			"forks": 25,
@@ -132,6 +126,7 @@
 		{
 			"name": "Git-ENV-Manager",
 			"description": "Multi-git-profile manager with SSH key integration.",
+			"status": "ongoing",
 			"language": "TypeScript",
 			"stars": 5,
 			"forks": 0,
@@ -139,16 +134,19 @@
 			"url": "https://github.com/Jamkris/git-env-manager"
 		},
 		{
-			"name": "Gemini-CLI-KO",
-			"description": "Korean documentation and guides for Gemini CLI.",
-			"language": "Markdown",
-			"stars": 10,
-			"forks": 0,
-			"url": "https://github.com/Jamkris/gemini-cli-ko"
+			"name": "Github-Gist-Status",
+			"description": "A status indicator for your GitHub Gists.",
+			"status": "archived",
+			"language": "TypeScript",
+			"stars": 97,
+			"forks": 25,
+			"release": "v1.3.15",
+			"url": "https://github.com/Jamkris/Github-Gist-Status"
 		},
 		{
 			"name": "Chaellimi",
 			"description": "오늘의 결심, 내일의 변화. 꾸준함과 성장을 디자인하는 스마트 챌린지 솔루션",
+			"status": "archived",
 			"stars": 10,
 			"forks": 0,
 			"url": "https://github.com/Chaellimi/Chaellimi_Web"
@@ -156,6 +154,7 @@
 		{
 			"name": "Carrier",
 			"description": "오늘의 작은 계획이 내일의 큰 꿈으로",
+			"status": "archived",
 			"stars": 10,
 			"forks": 0,
 			"url": "https://github.com/Jing5s/Carrier_Web"
@@ -163,6 +162,7 @@
 		{
 			"name": "HARP",
 			"description": "How are you planning? Customized travel planning solutions",
+			"status": "archived",
 			"stars": 10,
 			"forks": 0,
 			"url": "https://github.com/HASH-SQUAD/Harp_Web"
@@ -174,9 +174,8 @@
 			"header",
 			"introduce",
 			"timeline",
-			"activity",
-			"stack",
-			"projects"
+			"projects",
+			"activity"
 		]
 	}
 }

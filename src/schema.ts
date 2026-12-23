@@ -121,6 +121,7 @@ export const profileConfigSchema = z.object({
         repo: z.string().optional(),
         name: z.string().min(1),
         description: z.string().default(""),
+        status: z.enum(["ongoing", "archived"]).default("ongoing"),
         language: z.string().optional(),
         stars: z.number().min(0).default(0),
         forks: z.number().min(0).optional(),

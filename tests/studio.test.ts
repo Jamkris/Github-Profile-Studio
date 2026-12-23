@@ -100,18 +100,26 @@ describe("Profile config & theme rendering", () => {
       assert.ok(projectDark?.content.includes("v1.3.15"));
       assert.ok(!projectDark?.content.includes('stroke-width="1"'));
 
+      assert.ok(bundle.snippet.includes("## Introduce"));
+      assert.ok(bundle.snippet.includes("## TimeLine"));
+      assert.ok(bundle.snippet.includes("## Ongoing Project"));
+      assert.ok(bundle.snippet.includes("## Archived Project"));
+      assert.ok(bundle.snippet.includes("## Activity & Overview"));
       assert.ok(bundle.snippet.includes("introduce-dark.svg"));
       assert.ok(bundle.snippet.includes("timeline-dark.svg"));
       assert.ok(bundle.snippet.includes("activity-commits-dark.svg"));
       assert.ok(bundle.snippet.includes("activity-overview-dark.svg"));
       assert.ok(
-        bundle.snippet.includes("dist/project/everything-gemini-code-dark.svg")
+        bundle.snippet.includes(
+          "https://github.com/Jamkris/Github-Profile-Studio/blob/main/dist/project/everything-gemini-code-dark.svg"
+        )
       );
       assert.ok(
         bundle.snippet.includes(
           '<a href="https://github.com/Jamkris/everything-gemini-code">'
         )
       );
+      assert.ok(bundle.snippet.includes("| :--- | :--- |"));
       assert.ok(bundle.snippet.includes("<picture>"));
       assert.ok(bundle.snippet.includes("prefers-color-scheme: dark"));
     });

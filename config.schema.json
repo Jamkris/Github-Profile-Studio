@@ -139,6 +139,11 @@
           "repo": { "type": "string" },
           "name": { "type": "string", "minLength": 1 },
           "description": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["ongoing", "archived"],
+            "default": "ongoing"
+          },
           "language": { "type": "string" },
           "stars": { "type": "number", "minimum": 0 },
           "forks": { "type": "number", "minimum": 0 },
