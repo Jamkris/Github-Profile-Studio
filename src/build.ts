@@ -89,9 +89,10 @@ export function renderProfileBundle(
     if (config.projects.length > 0) {
       config.projects.forEach((project, idx) => {
         const slug = toProjectSlug(project.name, idx);
+        const bordered = project.bordered ?? config.theme.projectBordered;
         files.push({
           filename: `project/${slug}-${mode}.svg`,
-          content: renderProjectCard(project, theme, halfCardWidth),
+          content: renderProjectCard(project, theme, halfCardWidth, bordered),
         });
       });
       renderedSections.add("projects");

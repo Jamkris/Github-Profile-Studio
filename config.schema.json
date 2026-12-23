@@ -70,7 +70,8 @@
         },
         "accentColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
         "borderRadius": { "type": "number", "minimum": 0, "maximum": 24 },
-        "bordered": { "type": "boolean", "default": false }
+        "bordered": { "type": "boolean", "default": false },
+        "projectBordered": { "type": "boolean", "default": false }
       }
     },
     "links": {
@@ -144,6 +145,7 @@
           "forks": { "type": "number", "minimum": 0 },
           "release": { "type": "string" },
           "showForks": { "type": "boolean", "default": true },
+          "bordered": { "type": "boolean" },
           "sync": { "type": "boolean", "default": true },
           "url": { "type": "string", "format": "uri" }
         }

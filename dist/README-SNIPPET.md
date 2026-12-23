@@ -43,23 +43,30 @@
 ### Featured Projects
 
 <p>
+<a href="https://github.com/Jamkris/Bastion">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/bastion-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/bastion-light.svg" />
+  <img alt="Bastion" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/bastion-light.svg" width="413" />
+</picture>
+</a>
 <a href="https://github.com/Jamkris/everything-gemini-code">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/everything-gemini-code-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/everything-gemini-code-light.svg" />
-  <img alt="everything-gemini-code" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/everything-gemini-code-light.svg" width="413" />
-</picture>
-</a>
-<a href="https://github.com/Jamkris/Github-Gist-Status">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/github-gist-status-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/github-gist-status-light.svg" />
-  <img alt="Github-Gist-Status" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/github-gist-status-light.svg" width="413" />
+  <img alt="Everything-Gemini-Code" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/everything-gemini-code-light.svg" width="413" />
 </picture>
 </a>
 </p>
 
 <p>
+<a href="https://github.com/Jamkris/git-env-manager">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/git-env-manager-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/git-env-manager-light.svg" />
+  <img alt="Git-ENV-Manager" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/git-env-manager-light.svg" width="413" />
+</picture>
+</a>
 <a href="https://github.com/Jamkris/gemini-cli-ko">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/gemini-cli-ko-dark.svg" />

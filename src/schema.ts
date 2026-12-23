@@ -68,6 +68,7 @@ export const profileConfigSchema = z.object({
       accentColor: hexColorSchema.optional(),
       borderRadius: z.number().min(0).max(24).default(12),
       bordered: z.boolean().default(false),
+      projectBordered: z.boolean().default(false),
     })
     .default({}),
   links: z
@@ -126,6 +127,7 @@ export const profileConfigSchema = z.object({
         forks: z.number().min(0).optional(),
         release: z.string().optional(),
         showForks: z.boolean().default(true),
+        bordered: z.boolean().optional(),
         sync: z.boolean().default(true),
         url: z.string().url(),
       })

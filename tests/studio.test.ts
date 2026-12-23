@@ -56,8 +56,9 @@ describe("Profile config & theme rendering", () => {
       const config = await loadConfig(CONFIG_PATH);
       const bundle = renderProfileBundle(config, preset);
 
-      // 6 single/split cards * 2 modes + 3 individual project cards * 2 modes + README-SNIPPET.md = 19
-      assert.equal(bundle.files.length, 19);
+      // 6 single/split cards * 2 modes + individual project cards * 2 modes + README-SNIPPET.md
+      const expectedFiles = 6 * 2 + config.projects.length * 2 + 1;
+      assert.equal(bundle.files.length, expectedFiles);
       for (const file of bundle.files) {
         if (file.filename.endsWith(".svg")) {
           assert.ok(file.content.startsWith("<svg "));
@@ -97,6 +98,7 @@ describe("Profile config & theme rendering", () => {
       assert.ok(projectDark?.content.includes(">forks<"));
       assert.ok(projectDark?.content.includes(">release<"));
       assert.ok(projectDark?.content.includes("v1.3.15"));
+      assert.ok(!projectDark?.content.includes('stroke-width="1"'));
 
       assert.ok(bundle.snippet.includes("introduce-dark.svg"));
       assert.ok(bundle.snippet.includes("timeline-dark.svg"));
@@ -114,6 +116,19 @@ describe("Profile config & theme rendering", () => {
       assert.ok(bundle.snippet.includes("prefers-color-scheme: dark"));
     });
   }
+
+  it("supports projectBordered option in theme and per-project override", async () => {
+    const config = await loadConfig(CONFIG_PATH);
+    const borderedBundle = renderProfileBundle({
+      ...config,
+      theme: { ...config.theme, projectBordered: true },
+    });
+    const borderedCard = borderedBundle.files.find(
+      (f) => f.filename === "project/everything-gemini-code-dark.svg"
+    );
+    assert.ok(borderedCard?.content.includes('stroke-width="1"'));
+    assert.ok(borderedCard?.content.includes('height="122"'));
+  });
 
   it("respects custom layout.order in README snippet", async () => {
     const config = await loadConfig(CONFIG_PATH);

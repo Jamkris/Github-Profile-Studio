@@ -59,40 +59,48 @@ export function toProjectSlug(name: string, index: number): string {
 export function renderProjectCard(
   project: ProjectItem,
   theme: ThemeTokens,
-  cardWidth = 412
+  cardWidth = 412,
+  bordered = false
 ): string {
-  const cardH = 122;
-  const padX = 18;
+  const cardH = bordered ? 122 : 94;
+  const padLeft = bordered ? 18 : 0;
+  const padRight = bordered ? 18 : 12;
+  const titleY = bordered ? 30 : 15;
   const labelBg = theme.mode === "dark" ? "#4B525D" : "#57606A";
   const elements: string[] = [];
 
   // Title
   elements.push(
-    `  <text x="${padX}" y="30" font-size="15" font-weight="700" fill="${theme.accent}">${escapeXml(project.name)}</text>`
+    `  <text x="${padLeft}" y="${titleY}" font-size="15" font-weight="700" fill="${theme.accent}">${escapeXml(project.name)}</text>`
   );
 
   // Optional right-aligned language indicator
   if (project.language) {
     const dotColor = project.languageColor ?? theme.accent;
     const langW = estimateTextWidth(project.language, 11.5, true);
-    const langX = cardWidth - padX;
+    const langX = cardWidth - padRight;
     elements.push(
-      `  <circle cx="${langX - langW - 9}" cy="25.5" r="3.5" fill="${dotColor}" />`,
-      `  <text x="${langX}" y="29" text-anchor="end" font-size="11.5" font-weight="500" fill="${theme.textSubtle}">${escapeXml(project.language)}</text>`
+      `  <circle cx="${langX - langW - 9}" cy="${titleY - 4.5}" r="3.5" fill="${dotColor}" />`,
+      `  <text x="${langX}" y="${titleY - 1}" text-anchor="end" font-size="11.5" font-weight="500" fill="${theme.textSubtle}">${escapeXml(project.language)}</text>`
     );
   }
 
   // Description (up to 2 lines)
-  const descLines = wrapText(project.description, cardWidth - padX * 2, 12.5, 2);
+  const descLines = wrapText(
+    project.description,
+    cardWidth - padLeft - padRight,
+    12.5,
+    2
+  );
   descLines.forEach((line, lineIdx) => {
     elements.push(
-      `  <text x="${padX}" y="${53 + lineIdx * 18}" font-size="12.5" font-weight="400" fill="${theme.textMuted}">${escapeXml(line)}</text>`
+      `  <text x="${padLeft}" y="${titleY + 23 + lineIdx * 18}" font-size="12.5" font-weight="400" fill="${theme.textMuted}">${escapeXml(line)}</text>`
     );
   });
 
   // Bottom split badges: stars, forks, release
-  const badgeY = cardH - 32;
-  let badgeX = padX;
+  const badgeY = bordered ? cardH - 32 : cardH - 22;
+  let badgeX = padLeft;
   const badgeGap = 6;
 
   const starsBadge = renderSplitBadge({
@@ -140,6 +148,6 @@ export function renderProjectCard(
     title: project.name,
     theme,
     body: elements.join("\n"),
-    bordered: true,
+    bordered,
   });
 }
