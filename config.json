@@ -103,7 +103,7 @@
 			"url": "https://github.com/Jamkris/Bastion"
 		},
 		{
-			"name": "Git-Profile-Studio",
+			"name": "Github-Profile-Studio",
 			"description": "A tool to generate a GitHub profile README with a simple configuration.",
 			"language": "TypeScript",
 			"stars": 97,
