@@ -71,7 +71,17 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/gemini-cli-ko-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/gemini-cli-ko-light.svg" />
-  <img alt="gemini-cli-ko" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/gemini-cli-ko-light.svg" width="413" />
+  <img alt="Gemini-CLI-KO" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/gemini-cli-ko-light.svg" width="413" />
+</picture>
+</a>
+</p>
+
+<p>
+<a href="https://github.com/Jamkris/Github-Gist-Status">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/github-gist-status-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/github-gist-status-light.svg" />
+  <img alt="Github-Gist-Status" src="https://raw.githubusercontent.com/Jamkris/Github-Profile-Studio/main/dist/project/github-gist-status-light.svg" width="413" />
 </picture>
 </a>
 </p>
